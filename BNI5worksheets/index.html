@@ -42,8 +42,10 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
 .bubble{position:relative;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-radius:22px;padding:.9rem 1.3rem;font-size:18px;font-weight:400;color:#2c302e}
 #cur{position:fixed;top:-100px;left:-100px;width:56px;height:56px;pointer-events:none;z-index:9999;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);transform:translate(-50%,-50%);animation:morph 4s ease-in-out infinite alternate;transition:width .3s var(--ease),height .3s var(--ease),background .3s}
 @media (hover:hover) and (min-width:769px){html.nc,html.nc *{cursor:none!important}}
-#dot{position:fixed;top:-100px;left:-100px;width:8px;height:8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:10000;transform:translate(-50%,-50%) scale(1);transition:transform .25s var(--ease)}
+#dot{position:fixed;top:-100px;left:-100px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(44,48,46,.45),0 0 2px rgba(44,48,46,.2);pointer-events:none;z-index:10000;transform:translate(-50%,-50%) scale(1);transition:transform .25s var(--ease)}
 #dot.h{transform:translate(-50%,-50%) scale(0)}
+#cur::after{content:attr(data-l);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 11px/1 "Satoshi",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#2c302e;opacity:0;transition:opacity .25s}
+#cur.h[data-l]:not([data-l=""])::after{opacity:1}
 #cur.h{width:78px;height:78px;background:rgba(26,255,48,.07);border-color:rgba(26,255,48,.25)}
 @keyframes morph{0%{border-radius:50%}50%{border-radius:40% 60% 70% 30%/40% 50% 60% 50%}100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}
 .text-\[12px\]{font-size:14px!important}.text-\[14px\]{font-size:16px!important}.text-\[15px\]{font-size:17.5px!important}.text-\[16px\]{font-size:18px!important}.text-\[17px\]{font-size:18.5px!important}
@@ -117,10 +119,10 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
       <dl class="divide-y hair border-t hair">
         <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">家庭</dt><dd class="leading-[1.9]">父、母、姊（律師事務所 法務主任）、妹（新北市 國小教師）</dd></div>
         <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">配偶／孩子</dt><dd>無／無</dd></div>
-        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">寵物</dt><dd>愛貓，但沒養貓</dd></div>
+        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">寵物</dt><dd>愛貓人士，未養貓</dd></div>
         <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">居住地</dt><dd>苗栗 18 年、板橋 8 年</dd></div>
-        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">喜歡的活動</dt><dd class="leading-[1.9]">聲響藝術、裝幀設計座談、晚上沿河邊騎腳踏車、料理、羽球</dd></div>
-        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">業餘愛好</dt><dd class="leading-[1.9]">參加過幾個地方創生、藝術計畫並拿到政府補助；外星人讀書會；自己用 AI 寫品牌網站跟儲值管理系統。</dd></div>
+        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">喜歡的活動</dt><dd class="leading-[1.9]">聲響藝術、裝幀設計座談、夜間河濱騎腳踏車、料理、羽球</dd></div>
+        <div class="py-5 grid grid-cols-[7rem_1fr] gap-4"><dt class="k pt-1">業餘愛好</dt><dd class="leading-[1.9]">曾參與多項地方創生與藝術計畫，並獲政府補助；參加外星人讀書會、召喚飛碟；以 AI 協作開發品牌官網與企業儲值管理系統。</dd></div>
       </dl>
     </div>
   </div>
@@ -130,9 +132,9 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
       <div class="iw absolute inset-0"><img data-src="photos/courtyard.jpg" alt="接待中心中庭" class="w-full h-full object-cover"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[#1d2120]/85 via-[#1d2120]/60 to-[#1d2120]/20"></div>
       <div class="relative grid md:grid-cols-3 gap-10 p-8 md:p-14 text-white">
-        <div><p class="text-[15px] tracking-[.15em] text-white/75">我強烈的願望是</p><p class="mt-4 text-xl leading-[1.85]">打造華文圈以居家風格、空間與建築影像為核心的新媒體平臺，讓好的設計被更多人看見。</p></div>
+        <div><p class="text-[15px] tracking-[.15em] text-white/75">我強烈的願望是</p><p class="mt-4 text-xl leading-[1.85]">創建華文地區具影響力的風格新媒體平臺，以居家生活風格、空間與建築影像為視覺核心，協助客戶放大品牌價值。</p></div>
         <div><p class="text-[15px] tracking-[.15em] text-white/75">沒有人知道的秘密是</p><p class="mt-4 text-xl leading-[1.85]">成人亞斯。極度專注、邏輯清晰、對細節近乎執著，這份特質成了我創作影像時最大的優勢。</p></div>
-        <div><p class="text-[15px] tracking-[.15em] text-white/75">我成功的關鍵是</p><p class="mt-4 text-xl leading-[1.85]">藝術大學的美學訓練，加上行銷職務的策略思維。按下快門前，先想清楚這組影像要在哪裡、為誰發揮價值。</p></div>
+        <div><p class="text-[15px] tracking-[.15em] text-white/75">我成功的關鍵是</p><p class="mt-4 text-xl leading-[1.85]">藝術大學本科的美學背景，結合行銷職務的策略思維；以多元工具與切入角度，提供更全面的影像解決方案、彈性的製作規劃，以及便利的企業儲值制度。</p></div>
       </div>
     </div>
   </div>
@@ -145,10 +147,10 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
     <div class="rv grid lg:grid-cols-12 gap-8 py-10 border-b hair">
       <div class="lg:col-span-3"><p class="text-6xl font-light text-brand-slate/25">G</p><p class="text-lg mt-2 tracking-[.12em]">目標 Goals</p></div>
       <ol class="lg:col-span-5 space-y-5 leading-[1.9]">
-        <li><span class="k block mb-1">一年內</span>每年簽下 4–6 個企業影像統籌或訂閱的年度合約。</li>
-        <li><span class="k block mb-1">一年內</span>企業儲值客戶累積到 10 位以上。</li>
-        <li><span class="k block mb-1">三年內</span>拍大型空間專案：百坪商空、整棟透天、企業總部、大型展區。</li>
-        <li><span class="k block mb-1">三年內</span>組一個影像團隊（PM、攝影、後期、行銷），在雙北有自己的攝影棚。</li>
+        <li><span class="k block mb-1">一年內</span>每年穩定簽訂 4–6 件單季或年度的企業影像統籌／訂閱專案。</li>
+        <li><span class="k block mb-1">一年內</span>企業儲值客戶累積達 10 位以上。</li>
+        <li><span class="k block mb-1">三年內</span>執行大型空間拍攝專案：百坪商空、整棟透天、企業總部與大型展區。</li>
+        <li><span class="k block mb-1">三年內</span>組建影像團隊（PM、執行攝影、後期、行銷），並設立雙北攝影棚。</li>
       </ol>
       <div class="lg:col-span-4 iw rounded-[22px] aspect-[4/3] lg:aspect-auto"><img data-src="photos/space-a.jpg" alt="一穰設計 柞居" class="w-full h-full object-cover zoomable"></div>
     </div>
@@ -165,13 +167,13 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
           <li>2026 SDG 亞太永續博覽會、好感空間展、坪林茶業博物館。</li>
           <li><span class="u">代操雙品牌短影音行銷，接手 2 個月累積 142 筆主動詢問名單。</span></li>
           <li>合作室內設計師超過 30 位。</li>
-          <li>室內設計頻道從 0 開始做，第一支影片 1.4 萬觀看。</li>
+          <li>從零創立室內設計頻道，出道作即突破 1.4 萬觀看。</li>
         </ul>
       </div>
     </div>
     <div class="rv grid lg:grid-cols-12 gap-8 py-10 border-b hair">
       <div class="lg:col-span-3"><p class="text-6xl font-light text-brand-slate/25">I</p><p class="text-lg mt-2 tracking-[.12em]">興趣 Interests</p></div>
-      <p class="lg:col-span-9 leading-[1.9]">居家生活風格、神秘學與玄學、藝文和音樂，還有把一件事從零拆開、自己建一套系統。</p>
+      <p class="lg:col-span-9 leading-[1.9]">居家生活風格、神秘學與玄學、藝文與音樂，以及從無到有拆解問題、建立系統。</p>
     </div>
     <div class="rv grid lg:grid-cols-12 gap-8 py-10 border-b hair">
       <div class="lg:col-span-3"><p class="text-6xl font-light text-brand-slate/25">N</p><p class="text-lg mt-2 tracking-[.12em]">人脈 Networks</p></div>
@@ -380,7 +382,7 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
 const T=[['室內設計（商業空間）',1],['展覽／策展公司',1],['品牌行銷顧問',1],['房地產代銷'],['傢俱／建材品牌'],['網頁設計公司'],['軟裝師'],['數位廣告代理商'],['造景／照明設計'],['系統傢俱']];
 document.getElementById('top10').innerHTML=T.map((t,i)=>`<li class="flex items-baseline gap-5 py-3.5 border-b hair"><span class="k w-6">${String(i+1).padStart(2,'0')}</span><span class="text-[18px] ${t[1]?'u':''}">${t[0]}</span></li>`).join('');
 
-const R=[['室內設計師','「案子完工了，想找人拍。」','照片和短影片一次拍齊，官網、社群、比稿都用得到。'],['建商・代銷','「接待中心快要開放了。」','開放前把完工照、施工紀錄、空拍備好，一開賣就有素材。'],['展覽・活動公司','「下個月有展覽、記者會。」','照片影片兩台機器一起拍，新聞稿要的照片可以先給。'],['品牌・連鎖店','「要開新店了。」','空間、商品、人物一起規劃，一次拍完用一整年。']];
+const R=[['室內設計師','「案子完工了，想找人拍。」','平面與動態同場完成，延伸運用於官網、社群與比稿提案。'],['建商・代銷','「接待中心快要開放了。」','開放前完成完工攝影、施工紀錄與空拍，銷售期即備妥完整素材。'],['展覽・活動公司','「下個月有展覽、記者會。」','平面與動態雙機同步紀錄，優先交付新聞發布所需影像。'],['品牌・連鎖店','「要開新店了。」','空間、商品與人物整體規劃，一次拍攝支應全年行銷素材。']];
 document.getElementById('refTable').innerHTML=R.map(r=>`<div class="grid sm:grid-cols-12 gap-2 sm:gap-6 py-6 border-b hair"><p class="sm:col-span-3 text-[18px] font-normal tracking-[.06em]">${r[0]}</p><p class="sm:col-span-4 text-[18px]">${r[1]}</p><p class="sm:col-span-5 text-[16px] leading-[1.85] text-brand-muted">${r[2]}</p></div>`).join('');
 
 const C=[['BMW 新竹展示中心','新車發表、年度車主活動'],['2026 SDG 亞太永續博覽會','展會活動影像'],['55688 台灣大車隊','品牌影像'],['Keysight 台灣區經銷商','產品拍攝'],['木良中年 木作工班','案場攝影、短影音、影像行銷'],['達奧植物規劃','好感空間展、茶業博物館活動、影像行銷'],['一穰設計','台北、台中、台南住宅空間'],['耘品設計、MORI 森研築、A Square','別墅與集合住宅空間'],['苗栗縣政府、文化部','村落藝文向下扎根計畫'],['多位 KOL、阿凱老師的歌詞教室','短影音、專輯拍攝']];
@@ -405,7 +407,7 @@ const navs=[...document.querySelectorAll('.nav a')],secs=navs.map(a=>document.qu
 addEventListener('scroll',()=>{let i=-1;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<140)i=j});navs.forEach((a,j)=>a.classList.toggle('on',j===i))},{passive:true});
 const cur=document.getElementById('cur');
 const dot=document.getElementById('dot');
-if(matchMedia('(hover:hover)').matches&&innerWidth>768){document.documentElement.classList.add('nc');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});(function t(){cx+=(mx-cx)*.4;cy+=(my-cy)*.4;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(t)})();document.addEventListener('mouseover',e=>{const on=!!e.target.closest('a,button,.zoomable,#cmp');cur.classList.toggle('h',on);dot.classList.toggle('h',on)})}
+if(matchMedia('(hover:hover)').matches&&innerWidth>768){document.documentElement.classList.add('nc');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});(function t(){cx+=(mx-cx)*.4;cy+=(my-cy)*.4;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(t)})();document.addEventListener('mouseover',e=>{const t=e.target,on=!!t.closest('a,button,.zoomable,#cmp');cur.dataset.l=t.closest('#cmp')?'Drag':t.closest('.zoomable')?'View':'';cur.classList.toggle('h',on);dot.classList.toggle('h',on)})}
 </script>
 </body>
 </html>
