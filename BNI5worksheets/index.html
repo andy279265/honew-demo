@@ -357,7 +357,7 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
       <button class="fl on" data-f="all">全部</button><button class="fl" data-f="space">空間</button><button class="fl" data-f="event">活動・展覽</button><button class="fl" data-f="brand">品牌・形象</button>
     </div>
   </div>
-  <div id="grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6"></div>
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
 </section>
 
 <footer class="max-w-7xl mx-auto px-6 md:px-10 pb-24 pt-10 grid md:grid-cols-2 gap-12 items-center border-t hair">
@@ -386,7 +386,7 @@ document.getElementById('clientList').innerHTML=C.map((c,i)=>`<div class="grid g
 
 const W=[['space','space-tall','一穰設計','寬和・台中北屯'],['event','bmw-3','BMW','產品細節'],['space','space-d','謝宜錚設計師','新店住宅'],['brand','food','食品攝影','產品情境'],['space','space-c','MORI 森研築','豐景'],['event','pinglin-tall','坪林茶業博物館','展區佈置'],['brand','commercial','商業攝影','空拍'],['space','space-e','謝宜錚設計師','新店住宅'],['space','space-b','一穰設計','柞居・台北世貿新城']];
 const grid=document.getElementById('grid');
-function render(k){grid.innerHTML=W.filter(w=>k==='all'||w[0]===k).map(w=>`<figure class="rv break-inside-avoid mb-10"><div class="iw rounded-[18px]"><img data-src="photos/${w[1]}.jpg" alt="${w[2]}" class="w-full h-auto zoomable"></div><figcaption class="flex items-baseline justify-between mt-3 gap-4"><span class="text-[16px] tracking-[.06em]">${w[2]}</span><span class="text-[15px] text-brand-muted">${w[3]}</span></figcaption></figure>`).join('');boot(grid)}
+function render(k){grid.innerHTML=W.filter(w=>k==='all'||w[0]===k).map(w=>`<figure class="rv"><div class="iw rounded-[18px] aspect-[4/3]"><img data-src="photos/${w[1]}.jpg" alt="${w[2]}" class="w-full h-full object-cover zoomable"></div><figcaption class="flex items-baseline justify-between mt-3 gap-4"><span class="text-[16px] tracking-[.06em]">${w[2]}</span><span class="text-[15px] text-brand-muted">${w[3]}</span></figcaption></figure>`).join('');boot(grid)}
 document.querySelectorAll('.fl[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fl[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.classList.contains('rv'))el.classList.add('in');el.querySelectorAll('img[data-src]').forEach(load);if(el.tagName==='IMG')load(el);io.unobserve(el)}),{rootMargin:'160px 0px',threshold:.04});
