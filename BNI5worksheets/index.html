@@ -41,17 +41,19 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
 .glass{background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.3));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7)}
 .bubble{position:relative;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-radius:22px;padding:.9rem 1.3rem;font-size:18px;font-weight:400;color:#2c302e}
 #cur{position:fixed;top:-100px;left:-100px;width:56px;height:56px;pointer-events:none;z-index:9999;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);transform:translate(-50%,-50%);animation:morph 4s ease-in-out infinite alternate;transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+html.nc,html.nc *{cursor:none!important}
+#dot{position:fixed;top:-100px;left:-100px;width:7px;height:7px;border-radius:50%;background:#2c302e;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
 #cur.h{width:78px;height:78px;background:rgba(26,255,48,.07);border-color:rgba(26,255,48,.25)}
 @keyframes morph{0%{border-radius:50%}50%{border-radius:40% 60% 70% 30%/40% 50% 60% 50%}100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}
 .text-\[12px\]{font-size:14px!important}.text-\[14px\]{font-size:16px!important}.text-\[15px\]{font-size:17.5px!important}.text-\[16px\]{font-size:18px!important}.text-\[17px\]{font-size:18.5px!important}
 @media (min-width:1280px){body{font-size:20px}.k{font-size:18px}.eyebrow{font-size:18px}.bubble{font-size:20px}.text-lg{font-size:20px}.text-\[12px\]{font-size:16px!important}.text-\[14px\]{font-size:18px!important}.text-\[15px\]{font-size:20px!important}.text-\[16px\]{font-size:20px!important}.text-\[17px\]{font-size:20.5px!important}.text-\[18px\]{font-size:21px!important}.text-\[19px\]{font-size:22px!important}}
-@media (hover:none),(max-width:768px){#cur{display:none}body{font-size:16px}.big{font-size:1.3rem}.h2{font-size:1.75rem}}
+@media (hover:none),(max-width:768px){#cur,#dot{display:none}body{font-size:16px}.big{font-size:1.3rem}.h2{font-size:1.75rem}}
 #lb{transition:opacity .5s ease}#lb.hide{opacity:0;pointer-events:none}
 @media print{.np{display:none!important}.rv{opacity:1;transform:none}.iw img{filter:none;transform:none}}
 </style>
 </head>
 <body>
-<div id="cur" class="np"></div>
+<div id="cur" class="np"></div><div id="dot" class="np"></div>
 
 <header class="np fixed top-0 inset-x-0 z-40 bg-[#ebf4f6]/80 backdrop-blur-md">
   <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
@@ -163,7 +165,6 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
           <li><span class="u">代操雙品牌短影音行銷，接手 2 個月累積 142 筆主動詢問名單。</span></li>
           <li>合作室內設計師超過 30 位。</li>
           <li>室內設計頻道從 0 開始做，第一支影片 1.4 萬觀看。</li>
-          <li>在分會做過主題分享〈AI 時代，我們還需要攝影師嗎？〉</li>
         </ul>
       </div>
     </div>
@@ -402,7 +403,8 @@ document.addEventListener('click',e=>{const z=e.target.closest('.zoomable');if(!
 const navs=[...document.querySelectorAll('.nav a')],secs=navs.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let i=-1;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<140)i=j});navs.forEach((a,j)=>a.classList.toggle('on',j===i))},{passive:true});
 const cur=document.getElementById('cur');
-if(matchMedia('(hover:hover)').matches&&innerWidth>768){let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});(function t(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(t)})();document.addEventListener('mouseover',e=>cur.classList.toggle('h',!!e.target.closest('a,button,.zoomable,#cmp')))}
+const dot=document.getElementById('dot');
+if(matchMedia('(hover:hover)').matches&&innerWidth>768){document.documentElement.classList.add('nc');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});(function t(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(t)})();document.addEventListener('mouseover',e=>cur.classList.toggle('h',!!e.target.closest('a,button,.zoomable,#cmp')))}
 </script>
 </body>
 </html>
