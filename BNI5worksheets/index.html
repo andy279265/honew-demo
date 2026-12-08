@@ -152,7 +152,7 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
         <li><span class="k block mb-1">三年內</span>執行大型空間拍攝專案：百坪商空、整棟透天、企業總部與大型展區。</li>
         <li><span class="k block mb-1">三年內</span>組建影像團隊（PM、執行攝影、後期、行銷），並設立雙北攝影棚。</li>
       </ol>
-      <div class="lg:col-span-4 iw rounded-[22px] aspect-[4/3] lg:aspect-auto"><img data-src="photos/space-a.jpg" alt="一穰設計 柞居" class="w-full h-full object-cover zoomable"></div>
+      <div class="lg:col-span-4 iw rounded-[22px] aspect-[4/3] lg:aspect-auto"><img data-src="photos/space-a.jpg?v=2" alt="一穰設計 柞居" class="w-full h-full object-cover zoomable"></div>
     </div>
     <div class="rv grid lg:grid-cols-12 gap-8 py-10 border-b hair">
       <div class="lg:col-span-3"><p class="text-6xl font-light text-brand-slate/25">A</p><p class="text-lg mt-2 tracking-[.12em]">成就 Accomplishments</p></div>
@@ -294,7 +294,7 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
     <article class="rv py-14 border-t hair">
       <p class="k mb-6">Q5・聽到什麼話，就是可以引薦我的機會？</p>
       <div class="relative rounded-[28px] overflow-hidden">
-        <div class="iw absolute inset-0"><img data-src="photos/kitchen.jpg" alt="MORI 森研築 豐景" class="w-full h-full object-cover"></div>
+        <div class="iw absolute inset-0"><img data-src="photos/kitchen.jpg?v=2" alt="MORI 森研築 豐景" class="w-full h-full object-cover"></div>
         <div class="absolute inset-0 bg-[#1d2120]/35"></div>
         <div class="relative p-8 md:p-14 grid md:grid-cols-2 gap-5 min-h-[380px] content-center">
           <p class="bubble md:mr-16">「案子完工了，要找人來拍。」</p>
@@ -345,7 +345,7 @@ body{font-family:"Satoshi","Noto Sans TC",sans-serif;background:#ebf4f6;color:#2
         <p class="mt-6 leading-[2] text-brand-slate/85"><span class="text-brand-muted">我的回應　</span>AI 無法呈現「真實施工品質」與「設計落地後的現場氣息」。實體攝影能傳達設計師對材質應用與空間規劃的理解，也為後續的行銷與客戶展示建立真實的信任感，這在空間設計領域格外重要。至於效益，則能透過行銷策略規劃、後台數據監測與優化，以及畫面品質的把關提前控管。</p>
       </div>
       <div class="lg:col-span-6 grid grid-cols-3 gap-3">
-        <figure><div class="iw rounded-[16px] aspect-[3/4]"><img data-src="photos/q-material.jpg" alt="材質" class="w-full h-full object-cover zoomable"></div><figcaption class="text-[15px] mt-3">材質</figcaption></figure>
+        <figure><div class="iw rounded-[16px] aspect-[3/4]"><img data-src="photos/q-material.jpg?v=2" alt="材質" class="w-full h-full object-cover zoomable"></div><figcaption class="text-[15px] mt-3">材質</figcaption></figure>
         <figure><div class="iw rounded-[16px] aspect-[3/4]"><img data-src="photos/q-scale.jpg" alt="尺度" class="w-full h-full object-cover zoomable"></div><figcaption class="text-[15px] mt-3">尺度</figcaption></figure>
         <figure><div class="iw rounded-[16px] aspect-[3/4]"><img data-src="photos/q-atmos.jpg" alt="氣息" class="w-full h-full object-cover zoomable"></div><figcaption class="text-[15px] mt-3">氣息</figcaption></figure>
       </div>
@@ -390,7 +390,7 @@ document.getElementById('clientList').innerHTML=C.map((c,i)=>`<div class="grid g
 
 const W=[['space','space-tall','一穰設計','寬和・台中北屯'],['event','bmw-3','BMW','產品細節'],['space','space-d','謝宜錚設計師','新店住宅'],['brand','food','食品攝影','產品情境'],['space','space-c','MORI 森研築','豐景'],['event','pinglin-tall','坪林茶業博物館','展區佈置'],['brand','commercial','商業攝影','空拍'],['space','space-e','謝宜錚設計師','新店住宅'],['space','space-b','一穰設計','柞居・台北世貿新城']];
 const grid=document.getElementById('grid');
-function render(k){grid.innerHTML=W.filter(w=>k==='all'||w[0]===k).map(w=>`<figure class="rv"><div class="iw rounded-[18px] aspect-[4/3]"><img data-src="photos/${w[1]}.jpg" alt="${w[2]}" class="w-full h-full object-cover zoomable"></div><figcaption class="flex items-baseline justify-between mt-3 gap-4"><span class="text-[16px] tracking-[.06em]">${w[2]}</span><span class="text-[15px] text-brand-muted">${w[3]}</span></figcaption></figure>`).join('');boot(grid)}
+function render(k){grid.innerHTML=W.filter(w=>k==='all'||w[0]===k).map(w=>`<figure class="rv"><div class="iw rounded-[18px] aspect-[4/3]"><img data-src="photos/${w[1]}.jpg?v=2" alt="${w[2]}" class="w-full h-full object-cover zoomable"></div><figcaption class="flex items-baseline justify-between mt-3 gap-4"><span class="text-[16px] tracking-[.06em]">${w[2]}</span><span class="text-[15px] text-brand-muted">${w[3]}</span></figcaption></figure>`).join('');boot(grid)}
 document.querySelectorAll('.fl[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fl[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.classList.contains('rv'))el.classList.add('in');el.querySelectorAll('img[data-src]').forEach(load);if(el.tagName==='IMG')load(el);io.unobserve(el)}),{rootMargin:'160px 0px',threshold:.04});
