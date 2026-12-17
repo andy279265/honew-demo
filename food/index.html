@@ -52,6 +52,10 @@ background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 30
 .gbtn{display:inline-flex;align-items:center;gap:.9em;min-height:48px;padding:0 1.7em;border-radius:16px!important;color:var(--deepink);text-decoration:none;font-size:14px;letter-spacing:.08em;transition:background .3s,transform .3s}
 .gbtn:hover{background:rgba(255,255,255,.14)}
 .gbtn span{opacity:.8}
+.ar{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.gbtn:hover .ar{transform:translate(2px,2px)}
+.big:hover .ar{transform:translate(3px,-3px)}
+.arw{display:inline-flex;align-items:center}.arw .ar{width:.8em;height:.8em;stroke-width:1.1}
 /* 文字連結（取代按鈕） */
 .lnk{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;font-size:15px;letter-spacing:.08em;padding:10px 0;border-bottom:1px solid currentColor;transition:color .25s,border-color .25s}
 .lnk:hover{color:var(--neon);border-color:var(--neon)}
@@ -237,7 +241,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 #cur.on b{transform:scale(1)}
 @media(hover:hover) and (pointer:fine){#cur{display:block}.ch .grid button,.hs button{cursor:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}#cur{display:none!important}}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+html.lenis{scroll-behavior:auto!important}html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -521,7 +525,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:st=>{const y=st.scroll();nav.cl
   const mm=gsap.matchMedia();
   mm.add('(min-width:900px)',()=>{document.querySelectorAll('.hs').forEach(hs=>{hs.classList.add('pin');const tr=hs.querySelector('.track');
     const dist=()=>tr.scrollWidth-hs.clientWidth+parseFloat(getComputedStyle(hs).paddingLeft);
-    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs.closest('.ch'),start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs.closest('.ch'),start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,refreshPriority:1}});
     tr.querySelectorAll('img').forEach(im=>gsap.fromTo(im,{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentNode,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
     return()=>hs.classList.remove('pin')})});
   /* 影片：從小卡片放大到滿版 */
