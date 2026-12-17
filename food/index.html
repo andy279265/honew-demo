@@ -40,10 +40,10 @@ p{margin:0}
 /* 液態玻璃：Chromium 由 JS 依每個元件形狀產生邊緣折射圖（feDisplacementMap），其他瀏覽器退回霧面＋亮邊 */
 .glass{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
 -webkit-backdrop-filter:blur(8px) saturate(185%) brightness(1.05);backdrop-filter:blur(8px) saturate(185%) brightness(1.05);
-box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 20px rgba(255,255,255,.05),0 6px 20px rgba(0,0,0,.08)}
+box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -1px 1px rgba(255,255,255,.05),inset 0 0 20px rgba(255,255,255,.05),0 6px 20px rgba(0,0,0,.08)}
 /* Liquid Glass 邊緣高光：左上、右下亮，中段透 */
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
-background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 50%,rgba(255,255,255,.1) 72%,rgba(255,255,255,.55));
+background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 50%,rgba(255,255,255,.04) 80%,rgba(255,255,255,.16));
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .5s}
 .glass:hover::after{opacity:1}
@@ -149,17 +149,19 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{color:var(--neon);opaci
 .calc .lab{color:rgba(235,244,246,.7)}
 .calc .rc{margin:14px;border-radius:20px}
 @supports(corner-shape:squircle){.calc .rc{border-radius:36px;corner-shape:squircle}}
-.calc .rc{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column}
-.seg{display:inline-flex;gap:4px;padding:4px;margin-top:22px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
-.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:12px;font-size:15px;letter-spacing:.06em;color:rgba(235,244,246,.75);transition:background .35s,color .35s}
-.seg button[aria-checked=true]{background:rgba(255,255,255,.9);color:var(--ink)}
+.calc .rc{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.seg{position:relative;display:inline-flex;gap:4px;padding:4px;margin-top:22px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05)}
+.seg button{all:unset;position:relative;z-index:1;cursor:pointer;padding:10px 18px;border-radius:12px;font-size:15px;letter-spacing:.06em;color:rgba(235,244,246,.75);transition:color .35s,transform .25s cubic-bezier(.2,.8,.2,1)}.seg button:active{transform:scale(.95)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 2px 12px rgba(0,0,0,.18);z-index:0;pointer-events:none}
+.seg .pill.go{transition:transform .55s cubic-bezier(.3,1.25,.4,1),width .55s cubic-bezier(.3,1.25,.4,1)}
+.seg button[aria-checked=true]{color:var(--ink)}
 .seg button:focus-visible,.step button:focus-visible,.opt:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
 .k{font-size:13px;letter-spacing:.08em;color:rgba(235,244,246,.7)}
 .step{display:flex;align-items:baseline;gap:10px}
 .step b{font-weight:200;font-size:44px;line-height:1;min-width:1.3em;text-align:right}
 .step span{font-size:13px;letter-spacing:.06em;color:rgba(235,244,246,.7)}
-.step button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.25);font-size:18px;align-self:center;transition:background .3s}
+.step button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.12);font-size:18px;align-self:center;transition:background .3s}
 .step button:hover{background:rgba(255,255,255,.14)}
 .opts{margin-top:14px}
 .opt{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;letter-spacing:.06em}
@@ -168,7 +170,7 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{color:var(--neon);opaci
 .opt[aria-checked=true] .tg{background:rgba(255,255,255,.92)}.opt[aria-checked=true] .tg::after{transform:translateX(14px);background:var(--ink)}
 .opt em{font-style:normal;margin-left:auto;color:rgba(235,244,246,.65);font-size:13px}
 .opt .q{display:inline-flex;align-items:center;gap:8px;margin-left:8px}
-.opt .q i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(255,255,255,.25)}
+.opt .q i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 #rcl{list-style:none;margin:0;padding:0;font-size:14px}
 #rcl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 #rcl li span:last-child{color:rgba(235,244,246,.8);font-variant-numeric:tabular-nums}
@@ -403,10 +405,13 @@ const OP=[
 ];
 const st={m:'pv',h:3,on:{pc:1,hl:1},q:{rl:1,sub:1,ret:5}};
 const seg=document.getElementById('seg'),opts=document.getElementById('opts'),rcl=document.getElementById('rcl'),tot=document.getElementById('tot'),hv=document.getElementById('hv');
-seg.innerHTML=[['p','照片'],['pv','照片＋影片'],['v','影片']].map(([k,t])=>`<button type="button" role="radio" data-k="${k}">${t}</button>`).join('');
+seg.innerHTML='<i class="pill" aria-hidden="true"></i>'+[['p','照片'],['pv','照片＋影片'],['v','影片']].map(([k,t])=>`<button type="button" role="radio" data-k="${k}">${t}</button>`).join('');
 const has=(need)=>st.m.includes(need);
+/* 選項底下的白色膠囊滑過去（像 iOS 分段控制） */
+const pill=seg.querySelector('.pill');function movePill(){const b=seg.querySelector('[aria-checked=true]');if(!b||!b.offsetWidth)return;pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`;requestAnimationFrame(()=>pill.classList.add('go'))}
+addEventListener('resize',()=>{pill.classList.remove('go');movePill()});document.fonts&&document.fonts.ready.then(movePill);
 function draw(){
-  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===st.m));
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===st.m));movePill();
   hv.textContent=st.h;
   opts.innerHTML=OP.filter(o=>has(o.need)).map(o=>`<div class="opt" role="switch" tabindex="0" data-k="${o.k}" aria-checked="${!!st.on[o.k]}"><span class="tg"></span><span>${o.t}${o.unit&&st.on[o.k]?`<span class="q"><i data-d="-1" role="button" aria-label="減少">−</i>${st.q[o.k]} ${o.unit}<i data-d="1" role="button" aria-label="增加">＋</i></span>`:''}</span><em>${o.note||(o.unit?fmt(o.p)+'／'+o.unit:fmt(o.p))}</em></div>`).join('');
   const L=[];
