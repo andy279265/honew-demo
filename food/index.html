@@ -83,6 +83,8 @@ nav.on.dk .bar{color:var(--deepink);background:linear-gradient(180deg,rgba(255,2
 .logo b{font-weight:300;font-size:14px;margin:0}
 nav ul{display:flex;gap:clamp(20px,3.2vw,40px);list-style:none;margin:0;padding:0;font-size:14px;letter-spacing:.08em;font-weight:300}
 nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{color:var(--neon);opacity:1}
+nav ul .ext{display:inline-flex;align-items:center;gap:.3em}nav ul .ext .ar{width:.8em;height:.8em;stroke-width:1.2}nav ul .ext:hover .ar{transform:translate(2px,-2px)}
+@media(max-width:420px){nav ul{gap:16px}}
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;background:var(--deep);color:var(--deepink)}
@@ -270,7 +272,7 @@ html.lenis{scroll-behavior:auto!important}html.lenis,html.lenis body{height:auto
     <svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M 5,22 C 15,12 30,2 50,15 C 70,2 85,12 95,22" stroke="#1aff30" stroke-width="2.5" stroke-linecap="round"/></svg>
     <b><span class="flat">候鳥影像</span><span class="dot"></span></b>
   </a>
-  <ul><li><a href="#work">作品</a></li><li><a href="#price">方案</a></li><li><a href="#contact">聯絡</a></li></ul>
+  <ul><li><a href="#work">作品</a></li><li><a href="#price">方案</a></li><li><a href="#contact">聯絡</a></li><li><a class="ext" href="https://honew-studio.com" target="_blank" rel="noopener">官網<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></a></li></ul>
   <i class="prog"></i>
 </div></nav>
 
@@ -382,8 +384,8 @@ const CH2=[
 ];
 const L=[];
 const DIM={"m_2881":[900,600],"m_2894":[900,600],"m_2903":[900,600],"m_2905":[900,600],"m_2933":[900,600],"m_2945":[900,600],"m_2951":[900,600],"m_2960":[900,600],"m_2971":[900,600],"m_2989":[900,600],"m_2995":[900,600],"m_3044":[900,600],"m_3072":[900,600],"m_3082":[600,900],"r_8607":[600,900],"r_8624":[900,600],"r_8632":[600,900],"r_8635":[900,600],"r_8637":[600,900],"r_8638":[900,600],"r_8663":[900,600],"r_8668":[600,900],"r_8674":[600,900],"r_8689":[600,900],"r_8697":[600,900],"r_8701":[900,600],"r_8718":[600,900],"r_8720":[900,600],"r_8763":[900,600],"r_8781":[900,600],"r_8788":[900,600],"r_8829":[900,600],"r_8842":[600,900],"r_8843":[600,900]};
-const btn=(pre,n,a)=>{const i=L.push([pre+n,a])-1,[w,h]=DIM[pre+n]||[3,2];return `<button data-i="${i}" aria-label="放大：${a}"><img src="img/${pre}${n}_s.jpg" alt="${a}" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" decoding="async"></button>`};
-const render=(id,chs,pre)=>{document.getElementById(id).innerHTML=chs.map(c=>`<div class="ch"><header><h3>${c.t}</h3><i></i></header>${c.h?`<div class="hs"><div class="track">${c.p.map(([n,a])=>btn(pre,n,a)).join('')}</div></div>`:`<div class="grid" style="columns:${c.p.length<=2||c.p.length==4?2:3} 260px">${c.p.map(([n,a])=>btn(pre,n,a)).join('')}</div>`}</div>`).join('')};
+const btn=(pre,n,a,lz)=>{const i=L.push([pre+n,a])-1,[w,h]=DIM[pre+n]||[3,2];return `<button data-i="${i}" aria-label="放大：${a}"><img src="img/${pre}${n}_s.jpg" alt="${a}" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" decoding="async"${lz?' loading="lazy"':''}></button>`};
+const render=(id,chs,pre)=>{document.getElementById(id).innerHTML=chs.map(c=>`<div class="ch"><header><h3>${c.t}</h3><i></i></header>${c.h?`<div class="hs"><div class="track">${c.p.map(([n,a])=>btn(pre,n,a)).join('')}</div></div>`:`<div class="grid" style="columns:${c.p.length<=2||c.p.length==4?2:3} 260px">${c.p.map(([n,a],k)=>btn(pre,n,a,k>3)).join('')}</div>`}</div>`).join('')};
 render('chs',CH,'r_');render('chs2',CH2,'m_');
 
 const lb=document.getElementById('lb'),dlg=lb,lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let cur=0;
@@ -548,9 +550,10 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:st=>{const y=st.scroll();nav.cl
     gsap.from(el.querySelector('i'),{scaleX:0,transformOrigin:'left',duration:1.6,ease:E,scrollTrigger:{trigger:el,start:'top 88%'}})});
   /* 照片：安靜淡入＋微微上浮，裡面的畫面輕輕收回原尺寸 */
   const imgs=gsap.utils.toArray('.ch .grid button');
-  gsap.set(imgs,{opacity:0,y:24});gsap.set(imgs.map(b=>b.querySelector('img')),{scale:1.06});
-  ScrollTrigger.batch(imgs,{start:'top 92%',once:true,onEnter:b=>{gsap.to(b,{opacity:1,y:0,duration:1.2,ease:'power3.out',stagger:.08});
-    gsap.to(b.map(x=>x.querySelector('img')),{scale:1,duration:1.6,ease:'power3.out',stagger:.08})}});
+  /* 注意：照片框本身不能有 transform——Safari／WebKit 的多欄排版會因此整個重排、照片牆變兩倍高，捲到底時最後幾段動畫觸發不了。上浮改成照片在框內移動 */
+  gsap.set(imgs,{opacity:0});gsap.set(imgs.map(b=>b.querySelector('img')),{yPercent:3,scale:1.08});
+  ScrollTrigger.batch(imgs,{start:'top 92%',once:true,onEnter:b=>{gsap.to(b,{opacity:1,duration:1.2,ease:'power3.out',stagger:.08});
+    gsap.to(b.map(x=>x.querySelector('img')),{yPercent:0,scale:1,duration:1.6,ease:'power3.out',stagger:.08})}});
   /* 「上桌」：桌機釘住，往下捲＝照片往左走 */
   const mm=gsap.matchMedia();
   mm.add('(min-width:900px)',()=>{document.querySelectorAll('.hs').forEach(hs=>{hs.classList.add('pin');const tr=hs.querySelector('.track');
@@ -574,7 +577,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:st=>{const y=st.scroll();nav.cl
     addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY);cur.classList.toggle('on',!!e.target.closest('.grid button,.hs button'))})}
   const navOn=()=>{nav.classList.toggle('on',(window.__lenis?__lenis.scroll:scrollY)>40);setTone()};navOn();setTimeout(navOn,300);
   addEventListener('load',()=>{ScrollTrigger.refresh();navOn()});
-  setTimeout(()=>{imgs.forEach(b=>{if(b.getBoundingClientRect().top<innerHeight&&+getComputedStyle(b).opacity<.5){gsap.to(b,{opacity:1,y:0,duration:1});gsap.to(b.querySelector('img'),{scale:1,duration:1})}})},2500);
+  setTimeout(()=>{imgs.forEach(b=>{if(b.getBoundingClientRect().top<innerHeight&&+getComputedStyle(b).opacity<.5){gsap.to(b,{opacity:1,duration:1});gsap.to(b.querySelector('img'),{yPercent:0,scale:1,duration:1})}})},2500);
   let rt;document.querySelectorAll('.ch img').forEach(im=>im.complete||im.addEventListener('load',()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)}));
 }
 }
