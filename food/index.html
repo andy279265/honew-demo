@@ -537,13 +537,14 @@ const frost=()=>{const cal=document.getElementById('calc'),rc=cal&&cal.querySele
       const cb=cal.getBoundingClientRect(),rb=rc.getBoundingClientRect(),ox=(W-bw)/2-(rb.left-cb.left-60),oy=(H-bh)/2-(rb.top-cb.top-60);
       z.style.backgroundSize=`${bw}px ${bh}px`;z.style.backgroundPosition=`${ox}px ${oy}px`};
     fit();rc.classList.add('fz');new ResizeObserver(fit).observe(cal)};im.src=src};
-/* 載入順序：首圖先。首圖到了（最多等 6 秒）才補其他的，照頁面順序一次 3 張，快捲到的插隊。
+/* 載入順序：首圖先。首圖到了（最多等 6 秒）才補其他的，照頁面順序排隊，快捲到的插隊。
+   首圖 1.5 秒內抓完＝網路夠快，一次 12 張；比較慢就一次 3 張，不跟眼前的照片搶。
    照片先放模糊底圖，整張抓完、解碼好才換上，不會由上往下一行一行掃；抓失敗會再試兩次 */
-(()=>{const T=[],hi=document.querySelector('.hbg .hi');let run=0,go=false;
+(()=>{const T=[],hi=document.querySelector('.hbg .hi');let run=0,go=false,lim=3;
   const get=(u,n=0)=>new Promise((ok,no)=>{const p=new Image();p.onload=()=>p.decode().catch(()=>{}).then(ok);
     p.onerror=()=>n<2?setTimeout(()=>get(u,n+1).then(ok,no),1500*(n+1)):no();p.src=u});
   const load=t=>{if(t.s)return;t.s=1;run++;get(t.u).then(t.f).catch(()=>{}).then(()=>{run--;pump()})};
-  const pump=()=>{while(go&&run<3){const t=T.find(t=>!t.s);if(!t)return;load(t)}};
+  const pump=()=>{while(go&&run<lim){const t=T.find(t=>!t.s);if(!t)return;load(t)}};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target._t)}}),{rootMargin:'600px 300px'});
   const add=(el,u,f)=>{el._t={el,u,f};T.push(el._t);io.observe(el)};
   document.querySelectorAll('.ch img[data-src]').forEach(im=>add(im,im.dataset.src,()=>{im.src=im.dataset.src;im.removeAttribute('data-src')}));
@@ -551,7 +552,7 @@ const frost=()=>{const cal=document.getElementById('calc'),rc=cal&&cal.querySele
   const bg=(el,u,f)=>add(el,u,()=>{el.style.backgroundImage=`url(${u})`;f&&f()});
   bg(document.getElementById('calc'),'img/bg_8638.webp',frost);bg(document.querySelector('.cta'),'img/bg_8843.webp');
   T.sort((a,b)=>a.el.compareDocumentPosition(b.el)&4?-1:1);
-  const st=()=>{if(!go){go=true;pump()}};
+  const st=()=>{if(!go){const e=performance.getEntriesByName(hi.currentSrc)[0];if(e&&e.responseEnd-e.startTime<1500)lim=12;go=true;pump()}};
   if(hi.complete&&hi.naturalWidth)st();else{hi.addEventListener('load',st);hi.addEventListener('error',st);setTimeout(st,6000)}})();
 /* 亮點跟著滑鼠 */
 document.querySelectorAll('.glass').forEach(el=>el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-b.left+'px');el.style.setProperty('--my',e.clientY-b.top+'px')}));
