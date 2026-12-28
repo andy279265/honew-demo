@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ebf4f6">
-<title>活動紀錄方案參考｜候鳥影像工作室</title>
+<title>專業活動紀錄方案｜候鳥影像工作室</title>
 <meta name="description" content="活動平面攝影、動態紀錄作品與方案參考。">
-<meta property="og:title" content="活動紀錄方案參考｜候鳥影像工作室">
+<meta property="og:title" content="專業活動紀錄方案｜候鳥影像工作室">
 <meta property="og:description" content="平面・動態作品與方案">
 <meta property="og:image" content="https://honew-studio.com/event/img/og.jpg">
 <meta property="og:url" content="https://honew-studio.com/event/">
@@ -143,7 +143,7 @@ background:linear-gradient(180deg,rgba(124,255,136,.92),rgba(52,240,72,.86));box
 <section class="hero">
 <picture><source media="(max-aspect-ratio:4/5)" srcset="video/hero-m.webp"><img src="video/hero.webp" alt="" fetchpriority="high"></picture>
 <video muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-<div class="w"><h1><span class="nb">活動紀錄</span><span class="nb">方案參考<span class="dot"></span></span></h1></div>
+<div class="w"><h1><span class="nb">專業活動</span><span class="nb">紀錄方案<span class="dot"></span></span></h1></div>
 </section>
 
 <section class="sec" id="expo"><div class="w"><h2>亞太永續博覽會</h2><p class="meta"><b>平面＋動態</b><span>台北世貿一館　2026</span></p>
@@ -207,7 +207,7 @@ pre.forEach(v=>{v.muted=true;io.observe(v)});
 document.querySelectorAll('.vd').forEach(b=>b.onclick=()=>{mv.src=b.dataset.v;vb.showModal();sync();mv.play().catch(()=>{})});
 // 首頁影片：依畫面比例挑橫式或直式，能播才淡入，否則停在封面照
 const hv=document.querySelector('.hero video');if(!calm){hv.muted=true;hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});
-const pickH=()=>{const u=matchMedia('(max-aspect-ratio:4/5)').matches?'video/hero-m.mp4':'video/hero.mp4';if(hv.getAttribute('src')!==u){hv.src=u;hv.play().catch(()=>{})}};pickH();addEventListener('resize',pickH);
+const pickH=()=>{const u=matchMedia('(max-aspect-ratio:4/5)').matches?'video/hero-m.mp4?2':'video/hero.mp4?2';if(hv.getAttribute('src')!==u){hv.src=u;hv.play().catch(()=>{})}};pickH();addEventListener('resize',pickH);
 new IntersectionObserver(e=>e[0].isIntersecting?hv.play().catch(()=>{}):hv.pause()).observe(hv)}
 const N=n=>n.toLocaleString('en-US'),$=i=>document.getElementById(i),seg=document.querySelector('.seg');
 const PL={a:{d:'攝影師 1 位，現場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付'],i:[['活動平面攝影',11400],['專業攝影器材',1400]]},
