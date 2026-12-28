@@ -16,7 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300&family=Noto+Sans+TC:wght@100;200;300&display=swap">
 <style>
-:root{color-scheme:light;--ice:#ebf4f6;--ice2:#f8fafa;--ink:#2c302e;--mute:#56605b;--line:#c6d3d6;--neon:#1aff30;--g:clamp(6px,.8vw,12px)}
+:root{color-scheme:light;--ice:#ebf4f6;--ice2:#f8fafa;--ink:#2c302e;--mute:#56605b;--line:#c6d3d6;--neon:#1aff30;--g:clamp(8px,.9vw,14px);--rad:18px;
+/* Apple 官方彈簧：snappy 0.5s／回彈 .15，bouncy 0.5s／回彈 .3，smooth 0.5s／0 */
+--sn:670ms linear(0,0.024,0.0839,0.1653,0.2576,0.3529,0.446,0.5335,0.6132,0.6841,0.746,0.799,0.8436,0.8806,0.9109,0.9352,0.9544,0.9694,0.9809,0.9894,0.9956,1,1.003,1.0048,1.0058,1.0062,1.0062,1.006,1.0055,1.005,1.0044,1.0038,1.0032,1.0027,1.0022,1.0018,1);--bo:780ms linear(0,0.0326,0.1141,0.224,0.3467,0.4705,0.5875,0.6927,0.7833,0.8585,0.9186,0.9646,0.9982,1.0212,1.0357,1.0434,1.0459,1.0449,1.0414,1.0365,1.0309,1.0252,1.0198,1.0149,1.0106,1.007,1.0041,1.0019,1.0003,0.9992,0.9984,0.998,0.9979,0.9979,0.9981,0.9983,1);--sm:700ms linear(0,0.0254,0.0868,0.1674,0.2559,0.3452,0.4308,0.51,0.5816,0.6452,0.7009,0.7491,0.7905,0.8257,0.8555,0.8806,0.9016,0.9191,0.9336,0.9456,0.9556,0.9638,0.9705,0.976,0.9805,0.9842,0.9872,0.9896,0.9916,0.9932,0.9945,0.9956,0.9965,0.9971,0.9977,0.9982,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ice2);color:var(--ink);font:300 17px/1.8 Manrope,"Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
@@ -29,14 +31,10 @@ h1{font-size:clamp(42px,6.4vw,88px)}h2{font-size:clamp(34px,4.6vw,60px)}
 :focus-visible{outline:2px solid #12b523;outline-offset:4px}
 .logo{display:inline-flex;align-items:center;gap:16px;font-weight:200;letter-spacing:.14em;text-decoration:none;min-height:44px;white-space:nowrap}
 .logo svg{width:58px;height:17px;overflow:visible}
-.top{padding-top:20px}
-.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;padding-block:clamp(28px,4.4vw,64px) clamp(22px,2.6vw,36px)}
-nav{display:flex;flex-wrap:wrap;gap:clamp(20px,2.4vw,36px)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;letter-spacing:.06em;border-bottom:1px solid var(--line)}
-nav a:hover{border-color:var(--ink)}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;padding-block:clamp(104px,10vw,150px) clamp(22px,2.6vw,36px)}
 .sec{padding-block:clamp(64px,8vw,124px)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 clamp(22px,2.6vw,36px);color:var(--mute);font-size:16px}
-.meta b{font-weight:300;color:var(--ink);border:1px solid var(--ink);--q:16px;padding:2px 13px;line-height:1.6}
+.meta b{font-weight:300;color:var(--ink)}
 .tint{background:var(--ice)}
 .case{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px;margin:clamp(24px,3vw,44px) 0 16px;padding-top:14px;border-top:1px solid var(--line)}
 .gal+.case{margin-top:clamp(48px,6vw,88px)}
@@ -54,15 +52,11 @@ button{font:inherit;color:inherit}
 .vd{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;background:#dfe9eb;overflow:hidden;cursor:pointer}
 .film{margin-bottom:clamp(24px,3vw,44px)}.film:last-child{margin-bottom:0}.film .vd{aspect-ratio:16/9}
 .vd video{display:block;width:100%;height:100%;object-fit:cover}
-.pl{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(248,250,250,.88)}
-.pl::after{content:"";position:absolute;left:18px;top:15px;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--ink)}
-.film .pl{width:64px;height:64px;right:24px;bottom:24px}.film .pl::after{left:26px;top:22px;border-width:10px 0 10px 16px}
 figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:16px}
 .t{color:var(--mute);font-variant-numeric:tabular-nums}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(44px,5vw,76px)}
 .ft p{color:var(--mute);font-size:16px;margin-top:4px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;--q:26px;border:1px solid var(--ink);text-decoration:none;letter-spacing:.06em}
-.btn:hover{background-color:var(--neon);border-color:var(--neon)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:99px;text-decoration:none;letter-spacing:.06em}
 .box{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(235,244,246,.98)}
 .box::backdrop{background:none}
 .box img,.box video{position:absolute;inset:0;margin:auto;max-width:min(92vw,1500px);max-height:86dvh;width:auto;height:auto}
@@ -72,15 +66,31 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
 .pv{left:1vw;top:calc(50% - 28px)}.pv::before{transform:rotate(-45deg)}
 .nx{right:1vw;top:calc(50% - 28px)}.nx::before{transform:rotate(135deg)}
 .cl{right:1vw;top:max(1vw,4px)}.cl::before,.cl::after{content:"";position:absolute;inset:27.5px 14px auto;border-top:1px solid var(--ink);transform:rotate(45deg)}.cl::after{transform:rotate(-45deg)}
-/* 超橢圓邊角（不用膠囊）：支援 corner-shape 用原生，Safari 由下面程式畫同一條曲線 */
-.btn,.seg,.seg i,.meta b{border-radius:var(--q);corner-shape:squircle}
-.sq :is(.btn,.seg,.meta b){border-color:transparent!important;border-radius:0;background-origin:border-box;background-repeat:no-repeat}.sq .seg i{border-radius:0}
+/* 液態玻璃（iOS 27：散射較重、邊緣一圈細暗線、上下緣高光）。預設形狀是膠囊；玻璃只用在控制項，不疊玻璃 */
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.74));-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.12);backdrop-filter:blur(18px) saturate(190%) brightness(1.12);
+box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.75),inset 0 0 0 .5px rgba(44,48,46,.16),inset 0 -6px 14px rgba(44,48,46,.035),0 8px 26px rgba(44,48,46,.1)}
+.glass::after,.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(110px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 70%)}
+html{scroll-padding-top:0}.sec h2{scroll-margin-top:96px}
+.bar{position:fixed;z-index:20;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1400px,100% - 2*max(5vw,18px));height:60px;padding:6px 6px 6px 22px;border-radius:30px;display:flex;align-items:center;gap:18px}
+.lk{position:relative;display:flex;align-items:center;height:48px;margin-left:auto}
+.lk a{position:relative;display:flex;align-items:center;height:44px;padding:0 17px;border-radius:22px;text-decoration:none;letter-spacing:.05em;white-space:nowrap}
+.lk i{position:absolute;left:0;top:2px;height:44px;width:0;border-radius:22px;background:rgba(44,48,46,.085);opacity:0}
+.cta{position:relative;display:flex;align-items:center;height:48px;padding:0 28px;border-radius:24px;text-decoration:none;letter-spacing:.1em;font-weight:400;white-space:nowrap;
+background:linear-gradient(180deg,rgba(124,255,136,.92),rgba(52,240,72,.86));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55),inset 0 0 0 .5px rgba(8,92,20,.3),0 4px 14px rgba(26,220,48,.26)}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:52px;padding:4px;border-radius:26px;background:rgba(92,108,104,.15);box-shadow:inset 0 0 0 .5px rgba(44,48,46,.06);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:22px;translate:calc(var(--f,0)*100%) 0;background:rgba(255,255,255,.97);box-shadow:inset 0 0 0 .5px rgba(44,48,46,.07),0 3px 10px rgba(44,48,46,.13);pointer-events:none}
+.seg button{position:relative;z-index:1;padding:0 8px;border:0;border-radius:22px;background:none;cursor:pointer;white-space:nowrap;color:var(--mute);letter-spacing:.04em}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:400}
+.seg.hold i{z-index:2;scale:1.07 1.24;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1));-webkit-backdrop-filter:saturate(170%) brightness(1.07);backdrop-filter:saturate(170%) brightness(1.07);box-shadow:inset 0 1px 1.5px #fff,inset 0 -1px 1.5px rgba(255,255,255,.9),inset 0 0 0 .5px rgba(44,48,46,.22),inset 0 0 12px rgba(255,255,255,.5),0 10px 26px rgba(44,48,46,.17)}
+/* 影片上的播放鈕：clear 玻璃 */
+.pl{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(10px) saturate(180%) brightness(.86);backdrop-filter:blur(10px) saturate(180%) brightness(.86);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.2)}
+.pl::after{content:"";position:absolute;left:19px;top:16px;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff}
+.film .pl{width:64px;height:64px;right:22px;bottom:22px}.film .pl::after{left:26px;top:22px;border-width:10px 0 10px 16px}
+/* 連續曲率圓角（Apple 的 continuous corner）；不支援就用一般圓角 */
+.ph,.vd,.pr{border-radius:var(--rad)}
+@supports(corner-shape:superellipse(1.6)){:root{--rad:27px}.ph,.vd,.pr,.box img{corner-shape:superellipse(1.6)}}
+.pr{background:var(--ice2);padding:14px clamp(20px,2.4vw,34px) 22px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(24px,3vw,44px);align-items:start}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);--q:29px;background-color:var(--ice2)}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);--q:24px;background:var(--ink)}
-.seg.b i{transform:translateX(100%)}
-.seg button{position:relative;min-height:48px;padding:0 8px;border:0;background:none;cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed=true]{color:var(--ice2)}
 .lead{margin-top:24px;font-size:20px}
 .pn ul{list-style:none;margin:0;padding:0}.get{margin-top:10px!important;color:var(--mute)}
 .pr li,.ln{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -91,14 +101,15 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
 .fine{margin-top:clamp(24px,3vw,40px);color:var(--mute);font-size:15px}
 @media(max-width:640px){
  .pn{grid-template-columns:1fr}
- nav{gap:0 15px}
- .cover{padding-inline:0}
+ .bar{height:56px;padding:5px 5px 5px 16px;border-radius:28px;gap:8px;top:max(10px,env(safe-area-inset-top));width:calc(100% - 20px)}.bar .logo span{display:none}.bar .logo svg{width:32px}
+ .lk{height:46px;flex:1;justify-content:space-between;margin:0}.lk a{padding:0 8px;font-size:15px;letter-spacing:.02em}.lk i{top:1px}.cta{height:46px;padding:0 17px;border-radius:23px;font-size:15px;letter-spacing:.06em}
+ .cover{padding-inline:max(3vw,10px)}#plan{padding-top:104px}
  .gal{display:flex;flex-wrap:wrap}.r{display:contents}
  .ph{flex:none;width:100%}.gal .v{width:calc(50% - var(--g)/2)}
- .gal,.film{margin-inline:calc(max(5vw,18px)*-1)}.film figcaption{padding-inline:max(5vw,18px)}
+ .gal,.film{margin-inline:calc(max(3vw,10px) - max(5vw,18px))}.film figcaption{padding-inline:calc(max(5vw,18px) - max(3vw,10px))}
  .three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(5vw,18px)*-1);padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px);scrollbar-width:none}
  .three::-webkit-scrollbar{display:none}.three .vf{flex:0 0 58vw;scroll-snap-align:start}
- .film .pl{width:46px;height:46px;right:14px;bottom:14px}.film .pl::after{left:18px;top:15px;border-width:8px 0 8px 13px}
+ .film .pl{width:50px;height:50px;right:14px;bottom:14px}.film .pl::after{left:20px;top:17px;border-width:8px 0 8px 13px}
  .box .pv,.box .nx{top:auto;bottom:16px}.box .pv{left:calc(50% - 70px)}.box .nx{right:calc(50% - 70px)}
  .box img{max-width:100vw;max-height:78dvh}
 }
@@ -106,34 +117,41 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
  html{scroll-behavior:smooth}
  .logo path{transform-box:fill-box;transform-origin:50% 100%;animation:wing 1.1s ease-in-out 3}
  .ph img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-  .seg i{transition:transform .45s cubic-bezier(.22,1,.36,1)}.seg button{transition:color .3s}
- .btn,nav a{transition:background .3s,border-color .3s}
- .box[open] img{animation:pop .4s cubic-bezier(.22,1,.36,1)}
+ .btn,.cta,.pl,.lk a,.ph,.vd{transition:scale var(--bo)}.btn:active,.cta:active{scale:.95}.lk a:active{scale:.93}.ph:active,.vd:active{scale:.985}.vd:active .pl{scale:.9}
+ :is(.btn,.cta,.lk a,.ph,.vd):active{transition:scale .13s cubic-bezier(.3,.6,.4,1)}
+ .glass::after,.cta::after{transition:opacity .45s}
+ .lk i{transition:translate var(--sn),width var(--sn),opacity .3s}
+ .seg i{transition:translate var(--sn),scale var(--bo),background .28s,box-shadow .28s}.seg.drag i{transition:translate 60ms linear,scale var(--bo),background .28s,box-shadow .28s}.seg button{transition:color .3s}
+ .rv{opacity:0;translate:0 22px}.rv.on{opacity:1;translate:0 0;transition:opacity .6s ease-out,translate var(--sm)}
+ .pr li,.get li{animation:rise .5s ease-out both;animation-delay:calc(var(--i,0)*35ms)}
+ .box[open] img,.box[open] video{animation:pop var(--sn)}
 }
+@media(hover:hover){.btn:hover::after,.cta:hover::after{opacity:1}.lk a:hover{background:rgba(44,48,46,.05)}}
+@media(prefers-reduced-transparency:reduce){.glass,.seg.hold i{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.ph:hover img{transform:scale(1.025)}}
 @keyframes wing{0%,100%{transform:none}50%{transform:scaleY(.35)}}
-@keyframes pop{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes rise{from{opacity:0;translate:0 8px}}
 </style>
 </head>
 <body>
-<header class="w top"><a class="logo" href="https://honew-studio.com/"><svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M5 22C15 12 30 2 50 15C70 2 85 12 95 22" stroke="#1aff30" stroke-width="2.2" stroke-linecap="round"/></svg>候鳥影像工作室</a></header>
-<main>
+<nav class="bar glass" aria-label="導覽"><a class="logo" href="#top" aria-label="回到最上面"><svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M5 22C15 12 30 2 50 15C70 2 85 12 95 22" stroke="#1aff30" stroke-width="2.2" stroke-linecap="round"/></svg><span>候鳥影像工作室</span></a><div class="lk"><i aria-hidden="true"></i><a href="#expo">博覽會</a><a href="#meal">餐會</a><a href="#tea">茶席</a><a href="#bmw">BMW</a><a href="#dance">街舞</a></div><a class="cta" href="#plan">方案</a></nav>
+<main id="top">
 <section class="w hero">
  <h1><span class="nb">活動紀錄</span><span class="nb">方案參考<span class="dot"></span></span></h1>
- <nav aria-label="作品"><a href="#expo">博覽會</a><a href="#meal">餐會</a><a href="#tea">茶席</a><a href="#bmw">BMW</a><a href="#dance">街舞</a><a href="#plan">方案</a></nav>
 </section>
-<div class="w cover"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-9756-900.webp" srcset="img/expo-9756-900.webp 900w, img/expo-9756-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-9756-1800.webp" width="1800" height="1200" alt="展位上來賓交談"></button></div>
+<div class="w cover"><button type="button" class="ph" style="--r:1.4658"><img src="img/expo-top-900.webp" srcset="img/expo-top-900.webp 900w, img/expo-top-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-top-1800.webp" width="1800" height="1228" alt="從高處俯瞰整個展位"></button></div>
 
 <section class="sec" id="expo"><div class="w"><h2>亞太永續博覽會</h2><p class="meta"><b>平面＋動態</b><span>台北世貿一館　2026</span></p>
-<figure class="vf film"><button type="button" class="vd" data-v="video/expo-film.mp4" aria-label="播放影片：活動紀錄影片"><video src="video/expo-film-p.mp4" poster="video/expo-film.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動紀錄影片</span><span class="t">4:37</span></figcaption></figure><div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7852-900.webp" srcset="img/expo-7852-900.webp 900w, img/expo-7852-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7852-1800.webp" width="1800" height="1200" alt="展位前來賓與工作人員討論" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8078-900.webp" srcset="img/expo-8078-900.webp 900w, img/expo-8078-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8078-1800.webp" width="1800" height="1200" alt="來賓在展區交流" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7821-900.webp" srcset="img/expo-7821-900.webp 900w, img/expo-7821-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7821-1800.webp" width="1800" height="1200" alt="講者手持麥克風解說" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8057-900.webp" srcset="img/expo-8057-900.webp 900w, img/expo-8057-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8057-1800.webp" width="1800" height="1200" alt="向來賓介紹材料樣品" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-12-900.webp" srcset="img/expo-12-900.webp 900w, img/expo-12-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-12-1800.webp" width="1800" height="1200" alt="展位俯瞰" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/expo-sensen.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-sensen-p.mp4" poster="video/expo-sensen.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:47</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-fan.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-fan-p.mp4" poster="video/expo-fan.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:44</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-ym.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-ym-p.mp4" poster="video/expo-ym.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:40</span></figcaption></figure></div>
+<figure class="vf film"><button type="button" class="vd" data-v="video/expo-film.mp4" aria-label="播放影片：活動紀錄影片"><video src="video/expo-film-p.mp4" poster="video/expo-film.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動紀錄影片</span><span class="t">4:37</span></figcaption></figure><div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.4827"><img src="img/expo-19-900.webp" srcset="img/expo-19-900.webp 900w, img/expo-19-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-19-1800.webp" width="1800" height="1214" alt="木構展館全景" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8078-900.webp" srcset="img/expo-8078-900.webp 900w, img/expo-8078-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8078-1800.webp" width="1800" height="1200" alt="來賓在展區交流" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7852-900.webp" srcset="img/expo-7852-900.webp 900w, img/expo-7852-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7852-1800.webp" width="1800" height="1200" alt="展位前來賓與工作人員討論" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7821-900.webp" srcset="img/expo-7821-900.webp 900w, img/expo-7821-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7821-1800.webp" width="1800" height="1200" alt="講者手持麥克風解說" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8057-900.webp" srcset="img/expo-8057-900.webp 900w, img/expo-8057-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8057-1800.webp" width="1800" height="1200" alt="向來賓介紹材料樣品" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/expo-sensen.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-sensen-p.mp4" poster="video/expo-sensen.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:47</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-fan.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-fan-p.mp4" poster="video/expo-fan.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:44</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-ym.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-ym-p.mp4" poster="video/expo-ym.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:40</span></figcaption></figure></div>
 </div></section>
 
-<section class="sec tint" id="meal"><div class="w"><h2>分享餐會</h2><p class="meta"><b>平面</b><span>2026</span></p>
-<div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3025-900.webp" srcset="img/meal-3025-900.webp 900w, img/meal-3025-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3025-1800.webp" width="1800" height="1200" alt="主講人在投影幕前向來賓說明" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-2905-900.webp" srcset="img/meal-2905-900.webp 900w, img/meal-2905-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-2905-1800.webp" width="1800" height="1200" alt="分享餐會全景，主講人面向來賓" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-2894-900.webp" srcset="img/meal-2894-900.webp 900w, img/meal-2894-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-2894-1800.webp" width="1800" height="1200" alt="主講人致意、來賓鼓掌" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3014-900.webp" srcset="img/meal-3014-900.webp 900w, img/meal-3014-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3014-1800.webp" width="1800" height="1200" alt="雙手擺放食材的特寫" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3047-900.webp" srcset="img/meal-3047-900.webp 900w, img/meal-3047-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3047-1800.webp" width="1800" height="1200" alt="活動大合照" loading=lazy decoding=async></button></div></div>
+<section class="sec tint" id="meal"><div class="w"><h2>分享餐會</h2><p class="meta"><b>平面＋動態</b><span>2026</span></p>
+<figure class="vf film"><button type="button" class="vd" data-v="video/meal.mp4" aria-label="播放影片：餐會精華"><video src="video/meal-p.mp4" poster="video/meal.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>餐會精華</span><span class="t">0:30</span></figcaption></figure><div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3025-900.webp" srcset="img/meal-3025-900.webp 900w, img/meal-3025-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3025-1800.webp" width="1800" height="1200" alt="主講人在投影幕前向來賓說明" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-2905-900.webp" srcset="img/meal-2905-900.webp 900w, img/meal-2905-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-2905-1800.webp" width="1800" height="1200" alt="分享餐會全景，主講人面向來賓" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-2894-900.webp" srcset="img/meal-2894-900.webp 900w, img/meal-2894-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-2894-1800.webp" width="1800" height="1200" alt="主講人致意、來賓鼓掌" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3014-900.webp" srcset="img/meal-3014-900.webp 900w, img/meal-3014-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3014-1800.webp" width="1800" height="1200" alt="雙手擺放食材的特寫" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/meal-3047-900.webp" srcset="img/meal-3047-900.webp 900w, img/meal-3047-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/meal-3047-1800.webp" width="1800" height="1200" alt="活動大合照" loading=lazy decoding=async></button></div></div>
 </div></section>
 
 <section class="sec" id="tea"><div class="w"><h2>茶山繚療</h2><p class="meta"><b>平面＋動態</b><span>坪林茶業博物館　2026</span></p>
-<div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-5-900.webp" srcset="img/tea-5-900.webp 900w, img/tea-5-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-5-1800.webp" width="1800" height="1200" alt="紅磚圓窗裡的茶席" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-63-900.webp" srcset="img/tea-63-900.webp 900w, img/tea-63-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-63-1800.webp" width="1800" height="1200" alt="茶席主人為來賓倒茶" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-58-900.webp" srcset="img/tea-58-900.webp 900w, img/tea-58-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-58-1800.webp" width="1800" height="1200" alt="茶席主人示範泡茶" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-46-900.webp" srcset="img/tea-46-900.webp 900w, img/tea-46-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-46-1800.webp" width="1800" height="1200" alt="香草瓶罐與植物陳列" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/tea-day.mp4" aria-label="播放影片：活動現場"><video src="video/tea-day-p.mp4" poster="video/tea-day.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動現場</span><span class="t">0:43</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/tea-setup.mp4" aria-label="播放影片：佈置過程"><video src="video/tea-setup-p.mp4" poster="video/tea-setup.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>佈置過程</span><span class="t">0:54</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/tea-plant.mp4" aria-label="播放影片：植物佈置"><video src="video/tea-plant-p.mp4" poster="video/tea-plant.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>植物佈置</span><span class="t">0:59</span></figcaption></figure></div>
+<div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-5-900.webp" srcset="img/tea-5-900.webp 900w, img/tea-5-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-5-1800.webp" width="1800" height="1200" alt="紅磚圓窗裡的茶席" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-63-900.webp" srcset="img/tea-63-900.webp 900w, img/tea-63-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-63-1800.webp" width="1800" height="1200" alt="茶席主人為來賓倒茶" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-58-900.webp" srcset="img/tea-58-900.webp 900w, img/tea-58-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-58-1800.webp" width="1800" height="1200" alt="茶席主人示範泡茶" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/tea-46-900.webp" srcset="img/tea-46-900.webp 900w, img/tea-46-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/tea-46-1800.webp" width="1800" height="1200" alt="香草瓶罐與植物陳列" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/tea-day.mp4" aria-label="播放影片：活動現場"><video src="video/tea-day-p.mp4" poster="video/tea-day.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動現場</span><span class="t">0:43</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/tea-setup.mp4" aria-label="播放影片：佈置過程"><video src="video/tea-setup-p.mp4" poster="video/tea-setup.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>佈置過程</span><span class="t">0:54</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/tea-plant.mp4" aria-label="播放影片：場地佈置"><video src="video/tea-plant-p.mp4" poster="video/tea-plant.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>場地佈置</span><span class="t">0:59</span></figcaption></figure></div>
 </div></section>
 
 <section class="sec tint" id="bmw"><div class="w"><h2>BMW 展示中心活動</h2><p class="meta"><b>平面</b><span>新竹中鎂　2020</span></p>
@@ -163,7 +181,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
 </main>
 <footer><div class="w ft">
  <div><a class="logo" href="https://honew-studio.com/"><svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M5 22C15 12 30 2 50 15C70 2 85 12 95 22" stroke="#1aff30" stroke-width="2.2" stroke-linecap="round"/></svg>候鳥影像工作室</a></div>
- <a class="btn" href="https://line.me/R/ti/p/~930631929" target="_blank" rel="noopener">LINE 聯絡</a>
+ <a class="btn glass" href="https://line.me/R/ti/p/~930631929" target="_blank" rel="noopener">LINE 聯絡</a>
 </div></footer>
 <dialog class="box" id="pb" aria-label="放大照片"><img alt=""><button type="button" class="pv" aria-label="上一張"></button><button type="button" class="nx" aria-label="下一張"></button><button type="button" class="cl" aria-label="關閉"></button></dialog>
 <dialog class="box" id="vb" aria-label="播放影片"><video controls playsinline></video><button type="button" class="cl" aria-label="關閉"></button></dialog>
@@ -183,23 +201,29 @@ const sync=()=>pre.forEach(v=>vis.has(v)&&!vb.open&&!calm?v.play().catch(()=>{})
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));sync()},{threshold:.35});
 pre.forEach(v=>{v.muted=true;io.observe(v)});
 document.querySelectorAll('.vd').forEach(b=>b.onclick=()=>{mv.src=b.dataset.v;vb.showModal();sync();mv.play().catch(()=>{})});
-if(!CSS.supports('corner-shape','squircle')||/[?&]sq/.test(location.search)){
-const E=[...document.querySelectorAll('.btn,.seg,.seg i,.meta b')].map(e=>{const c=getComputedStyle(e);return[e,parseFloat(c.getPropertyValue('--q')),parseFloat(c.borderTopWidth)?c.borderTopColor:'']}),K=new Map(E.map(x=>[x[0],x]));
-document.documentElement.classList.add('sq');
-const P=(w,h,r,o)=>{r=Math.min(r,w/2,h/2)-o;const k=[...Array(17)].map((_,i)=>{const t=i/16*Math.PI/2;return[r*Math.sqrt(Math.sin(t)),r*Math.sqrt(Math.cos(t))]}),j=[...k].reverse(),W=w-o,H=h-o;
-return'M'+[...k.map(([a,b])=>[W-r+a,o+r-b]),...j.map(([a,b])=>[W-r+a,H-r+b]),...k.map(([a,b])=>[o+r-a,H-r+b]),...j.map(([a,b])=>[o+r-a,o+r-b])].map(z=>z.map(n=>n.toFixed(2)).join(' ')).join('L')+'Z'};
-const R=new ResizeObserver(L=>L.forEach(({target:e})=>{const w=e.offsetWidth,h=e.offsetHeight,[,q,c]=K.get(e);if(!w||!h)return;e.style.clipPath=`path("${P(w,h,q,0)}")`;
-if(c)e.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><path d="${P(w,h,q,.5)}" fill="none" stroke="${c}"/></svg>`)}")`}));
-E.forEach(x=>R.observe(x[0]))}
 const N=n=>n.toLocaleString('en-US'),$=i=>document.getElementById(i),seg=document.querySelector('.seg');
 const PL={a:{d:'攝影師 1 位，現場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付'],i:[['活動平面攝影',11400],['專業攝影器材',1400]]},
 b:{d:'平面＋單機動態，同場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付','30–40 秒直式短影片 3 支','含調色、配樂、簡易字卡'],i:[['活動平面攝影',11400],['活動動態拍攝',4000],['社群短影片 × 3',3600],['專業攝影器材 × 2',2800]]}};
 let was=0,raf=0;const plan=k=>{const p=PL[k],o=p.i.reduce((s,x)=>s+x[1],0),t=o*.9,f=was;
-seg.classList.toggle('b',k==='b');seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
-$('pd').textContent=p.d;$('pg').innerHTML=p.g.map(x=>`<li>${x}</li>`).join('');$('pi').innerHTML=p.i.map(x=>`<li><span>${x[0]}</span><span>${N(x[1])}</span></li>`).join('');
+seg.style.setProperty('--f',k==='b'?1:0);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
+$('pd').textContent=p.d;$('pg').innerHTML=p.g.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('');$('pi').innerHTML=p.i.map((x,i)=>`<li style="--i:${i}"><span>${x[0]}</span><span>${N(x[1])}</span></li>`).join('');
 $('po').textContent=N(o);$('ps').textContent='−'+N(o-t);was=t;cancelAnimationFrame(raf);
 if(!f||calm){$('pt').textContent='NT$'+N(t);return}const s=performance.now(),go=n=>{const x=Math.min(1,Math.max(0,(n-s)/500)),e=1-(1-x)**3;$('pt').textContent='NT$'+N(Math.round(f+(t-f)*e));if(x<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
-seg.onclick=e=>{const b=e.target.closest('button');if(b)plan(b.dataset.p)};plan('a');
+plan('a');
+// 切換鈕：按住時選取塊浮起變透明玻璃、可左右拖，放開彈回最近的一格
+let now='a',sx=0,dr=0;const pick=k=>{if(k!==now){now=k;plan(k)}else seg.style.setProperty('--f',k==='b'?1:0)};
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)pick(b.dataset.p)});
+seg.onpointerdown=e=>{if(e.button)return;seg.setPointerCapture(e.pointerId);sx=e.clientX;dr=0;seg.classList.add('hold')};
+seg.onpointermove=e=>{if(!seg.classList.contains('hold'))return;if(!dr&&Math.abs(e.clientX-sx)<5)return;dr=1;seg.classList.add('drag');const q=seg.getBoundingClientRect();seg.style.setProperty('--f',Math.min(1.03,Math.max(-.03,(e.clientX-q.left-q.width/4)/(q.width/2))))};
+const up=e=>{if(!seg.classList.contains('hold'))return;seg.classList.remove('drag');const q=seg.getBoundingClientRect();pick(e.type==='pointercancel'?now:e.clientX>q.left+q.width/2?'b':'a');setTimeout(()=>seg.classList.remove('hold'),dr?60:170)};
+seg.onpointerup=up;seg.onpointercancel=up;
+// 導覽列：看到哪一段，底塊就滑到哪
+const lk=document.querySelector('.lk'),ind=lk.querySelector('i'),ls=[...lk.querySelectorAll('a')],cta=document.querySelector('.cta');let on=null;
+const mk=a=>{on=a;[...ls,cta].forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));if(a&&a!==cta){ind.style.width=a.offsetWidth+'px';ind.style.translate=a.offsetLeft+'px 0';ind.style.opacity=1}else ind.style.opacity=0};
+const spy=()=>{let c=null;for(const x of [...ls,cta]){if(document.querySelector(x.getAttribute('href')).getBoundingClientRect().top<innerHeight*.42)c=x}if(c!==on)mk(c)};
+let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;spy()})},{passive:true});addEventListener('resize',()=>mk(on));document.fonts&&document.fonts.ready.then(()=>mk(on));spy();
+document.querySelectorAll('.btn,.cta').forEach(b=>b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-q.left+'px');b.style.setProperty('--my',e.clientY-q.top+'px')}));
+if(!calm){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.sec h2,.sec .meta,.gal .r>*,.vf,.pn').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('rv');ro.observe(x)}})}
 vb.addEventListener('close',()=>{if(vb.open)return;mv.pause();mv.removeAttribute('src');mv.load();sync()});
 })();
 </script>
