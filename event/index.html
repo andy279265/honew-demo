@@ -36,7 +36,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 nav a:hover{border-color:var(--ink)}
 .sec{padding-block:clamp(64px,8vw,124px)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 clamp(22px,2.6vw,36px);color:var(--mute);font-size:16px}
-.meta b{font-weight:300;color:var(--ink);border:1px solid var(--ink);border-radius:16px;padding:2px 14px;line-height:1.6}
+.meta b{font-weight:300;color:var(--ink);border:1px solid var(--ink);--q:16px;padding:2px 13px;line-height:1.6}
 .tint{background:var(--ice)}
 .case{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px;margin:clamp(24px,3vw,44px) 0 16px;padding-top:14px;border-top:1px solid var(--line)}
 .gal+.case{margin-top:clamp(48px,6vw,88px)}
@@ -61,8 +61,8 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
 .t{color:var(--mute);font-variant-numeric:tabular-nums}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(44px,5vw,76px)}
 .ft p{color:var(--mute);font-size:16px;margin-top:4px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:26px;border:1px solid var(--ink);text-decoration:none;letter-spacing:.06em}
-.btn:hover{background:var(--neon);border-color:var(--neon)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;--q:26px;border:1px solid var(--ink);text-decoration:none;letter-spacing:.06em}
+.btn:hover{background-color:var(--neon);border-color:var(--neon)}
 .box{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(235,244,246,.98)}
 .box::backdrop{background:none}
 .box img,.box video{position:absolute;inset:0;margin:auto;max-width:min(92vw,1500px);max-height:86dvh;width:auto;height:auto}
@@ -72,9 +72,12 @@ figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;fo
 .pv{left:1vw;top:calc(50% - 28px)}.pv::before{transform:rotate(-45deg)}
 .nx{right:1vw;top:calc(50% - 28px)}.nx::before{transform:rotate(135deg)}
 .cl{right:1vw;top:max(1vw,4px)}.cl::before,.cl::after{content:"";position:absolute;inset:27.5px 14px auto;border-top:1px solid var(--ink);transform:rotate(45deg)}.cl::after{transform:rotate(-45deg)}
+/* 超橢圓邊角（不用膠囊）：支援 corner-shape 用原生，Safari 由下面程式畫同一條曲線 */
+.btn,.seg,.seg i,.meta b{border-radius:var(--q);corner-shape:squircle}
+.sq :is(.btn,.seg,.meta b){border-color:transparent!important;border-radius:0;background-origin:border-box;background-repeat:no-repeat}.sq .seg i{border-radius:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(24px,3vw,44px);align-items:start}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);border-radius:28px;background:var(--ice2)}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:24px;background:var(--ink)}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);--q:29px;background-color:var(--ice2)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);--q:24px;background:var(--ink)}
 .seg.b i{transform:translateX(100%)}
 .seg button{position:relative;min-height:48px;padding:0 8px;border:0;background:none;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{color:var(--ice2)}
@@ -180,6 +183,14 @@ const sync=()=>pre.forEach(v=>vis.has(v)&&!vb.open&&!calm?v.play().catch(()=>{})
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));sync()},{threshold:.35});
 pre.forEach(v=>{v.muted=true;io.observe(v)});
 document.querySelectorAll('.vd').forEach(b=>b.onclick=()=>{mv.src=b.dataset.v;vb.showModal();sync();mv.play().catch(()=>{})});
+if(!CSS.supports('corner-shape','squircle')||/[?&]sq/.test(location.search)){
+const E=[...document.querySelectorAll('.btn,.seg,.seg i,.meta b')].map(e=>{const c=getComputedStyle(e);return[e,parseFloat(c.getPropertyValue('--q')),parseFloat(c.borderTopWidth)?c.borderTopColor:'']}),K=new Map(E.map(x=>[x[0],x]));
+document.documentElement.classList.add('sq');
+const P=(w,h,r,o)=>{r=Math.min(r,w/2,h/2)-o;const k=[...Array(17)].map((_,i)=>{const t=i/16*Math.PI/2;return[r*Math.sqrt(Math.sin(t)),r*Math.sqrt(Math.cos(t))]}),j=[...k].reverse(),W=w-o,H=h-o;
+return'M'+[...k.map(([a,b])=>[W-r+a,o+r-b]),...j.map(([a,b])=>[W-r+a,H-r+b]),...k.map(([a,b])=>[o+r-a,H-r+b]),...j.map(([a,b])=>[o+r-a,o+r-b])].map(z=>z.map(n=>n.toFixed(2)).join(' ')).join('L')+'Z'};
+const R=new ResizeObserver(L=>L.forEach(({target:e})=>{const w=e.offsetWidth,h=e.offsetHeight,[,q,c]=K.get(e);if(!w||!h)return;e.style.clipPath=`path("${P(w,h,q,0)}")`;
+if(c)e.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><path d="${P(w,h,q,.5)}" fill="none" stroke="${c}"/></svg>`)}")`}));
+E.forEach(x=>R.observe(x[0]))}
 const N=n=>n.toLocaleString('en-US'),$=i=>document.getElementById(i),seg=document.querySelector('.seg');
 const PL={a:{d:'攝影師 1 位，現場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付'],i:[['活動平面攝影',11400],['專業攝影器材',1400]]},
 b:{d:'平面＋單機動態，同場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付','30–40 秒直式短影片 3 支','含調色、配樂、簡易字卡'],i:[['活動平面攝影',11400],['活動動態拍攝',4000],['社群短影片 × 3',3600],['專業攝影器材 × 2',2800]]}};
