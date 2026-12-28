@@ -31,7 +31,12 @@ h1{font-size:clamp(42px,6.4vw,88px)}h2{font-size:clamp(34px,4.6vw,60px)}
 :focus-visible{outline:2px solid #12b523;outline-offset:4px}
 .logo{display:inline-flex;align-items:center;gap:16px;font-weight:200;letter-spacing:.14em;text-decoration:none;min-height:44px;white-space:nowrap}
 .logo svg{width:58px;height:17px;overflow:visible}
-.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;padding-block:clamp(104px,10vw,150px) clamp(22px,2.6vw,36px)}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1200px;overflow:hidden;background:#1b2221;color:#fff}
+.hero video,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{opacity:0}.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,15,.1) 0%,rgba(10,16,15,.06) 38%,rgba(10,16,15,.62) 100%)}
+.hero .w{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(44px,6vw,92px)}
+.hero h1{font-weight:200;font-size:clamp(52px,8.4vw,132px);line-height:1.12;text-shadow:0 0 40px rgba(10,16,15,.35)}
 .sec{padding-block:clamp(64px,8vw,124px)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 clamp(22px,2.6vw,36px);color:var(--mute);font-size:16px}
 .meta b{font-weight:300;color:var(--ink)}
@@ -45,7 +50,6 @@ h1{font-size:clamp(42px,6.4vw,88px)}h2{font-size:clamp(34px,4.6vw,60px)}
 button{font:inherit;color:inherit}
 .ph{flex:var(--r) 1 0;aspect-ratio:var(--r);display:block;padding:0;border:0;background:#dfe9eb;overflow:hidden;cursor:zoom-in}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.cover .ph{width:100%}
 .vs{display:grid;gap:clamp(12px,2vw,28px)}
 .two{grid-template-columns:repeat(2,minmax(0,400px));justify-content:center}
 .three{grid-template-columns:repeat(3,1fr);max-width:1080px;margin:clamp(28px,3.4vw,52px) auto 0}
@@ -103,7 +107,7 @@ background:linear-gradient(180deg,rgba(124,255,136,.92),rgba(52,240,72,.86));box
  .pn{grid-template-columns:1fr}
  .bar{height:56px;padding:5px 5px 5px 16px;border-radius:28px;gap:8px;top:max(10px,env(safe-area-inset-top));width:calc(100% - 20px)}.bar .logo span{display:none}.bar .logo svg{width:32px}
  .lk{height:46px;flex:1;justify-content:space-between;margin:0}.lk a{padding:0 8px;font-size:15px;letter-spacing:.02em}.lk i{top:1px}.cta{height:46px;padding:0 17px;border-radius:23px;font-size:15px;letter-spacing:.06em}
- .cover{padding-inline:max(3vw,10px)}#plan{padding-top:104px}
+ .sec{scroll-margin-top:36px}
  .gal{display:flex;flex-wrap:wrap}.r{display:contents}
  .ph{flex:none;width:100%}.gal .v{width:calc(50% - var(--g)/2)}
  .gal,.film{margin-inline:calc(max(3vw,10px) - max(5vw,18px))}.film figcaption{padding-inline:calc(max(5vw,18px) - max(3vw,10px))}
@@ -119,11 +123,11 @@ background:linear-gradient(180deg,rgba(124,255,136,.92),rgba(52,240,72,.86));box
  .ph img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
  .btn,.cta,.pl,.lk a,.ph,.vd{transition:scale var(--bo)}.btn:active,.cta:active{scale:.95}.lk a:active{scale:.93}.ph:active,.vd:active{scale:.985}.vd:active .pl{scale:.9}
  :is(.btn,.cta,.lk a,.ph,.vd):active{transition:scale .13s cubic-bezier(.3,.6,.4,1)}
+ .hero video{transition:opacity .6s}
  .glass::after,.cta::after{transition:opacity .45s}
  .lk i{transition:translate var(--sn),width var(--sn),opacity .3s}
  .seg i{transition:translate var(--sn),scale var(--bo),background .28s,box-shadow .28s}.seg.drag i{transition:translate 60ms linear,scale var(--bo),background .28s,box-shadow .28s}.seg button{transition:color .3s}
  .rv{opacity:0;translate:0 22px}.rv.on{opacity:1;translate:0 0;transition:opacity .6s ease-out,translate var(--sm)}
- .pr li,.get li{animation:rise .5s ease-out both;animation-delay:calc(var(--i,0)*35ms)}
  .box[open] img,.box[open] video{animation:pop var(--sn)}
 }
 @media(hover:hover){.btn:hover::after,.cta:hover::after{opacity:1}.lk a:hover{background:rgba(44,48,46,.05)}}
@@ -131,19 +135,19 @@ background:linear-gradient(180deg,rgba(124,255,136,.92),rgba(52,240,72,.86));box
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.ph:hover img{transform:scale(1.025)}}
 @keyframes wing{0%,100%{transform:none}50%{transform:scaleY(.35)}}
 @keyframes pop{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
-@keyframes rise{from{opacity:0;translate:0 8px}}
 </style>
 </head>
 <body>
-<nav class="bar glass" aria-label="導覽"><a class="logo" href="#top" aria-label="回到最上面"><svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M5 22C15 12 30 2 50 15C70 2 85 12 95 22" stroke="#1aff30" stroke-width="2.2" stroke-linecap="round"/></svg><span>候鳥影像工作室</span></a><div class="lk"><i aria-hidden="true"></i><a href="#expo">博覽會</a><a href="#meal">餐會</a><a href="#tea">茶席</a><a href="#bmw">BMW</a><a href="#dance">街舞</a></div><a class="cta" href="#plan">方案</a></nav>
+<nav class="bar glass" aria-label="導覽"><a class="logo" href="#top" aria-label="回到最上面"><svg viewBox="0 0 100 30" fill="none" aria-hidden="true"><path d="M5 22C15 12 30 2 50 15C70 2 85 12 95 22" stroke="#1aff30" stroke-width="2.2" stroke-linecap="round"/></svg><span>候鳥影像工作室</span></a><div class="lk"><i aria-hidden="true"></i><a href="#expo">博覽會</a><a href="#meal">餐會</a><a href="#tea">茶席</a><a href="#bmw">汽車</a><a href="#dance">街舞</a></div><a class="cta" href="#plan">方案</a></nav>
 <main id="top">
-<section class="w hero">
- <h1><span class="nb">活動紀錄</span><span class="nb">方案參考<span class="dot"></span></span></h1>
+<section class="hero">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="video/hero-m.webp"><img src="video/hero.webp" alt="" fetchpriority="high"></picture>
+<video muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+<div class="w"><h1><span class="nb">活動紀錄</span><span class="nb">方案參考<span class="dot"></span></span></h1></div>
 </section>
-<div class="w cover"><button type="button" class="ph" style="--r:1.4658"><img src="img/expo-top-900.webp" srcset="img/expo-top-900.webp 900w, img/expo-top-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-top-1800.webp" width="1800" height="1228" alt="從高處俯瞰整個展位"></button></div>
 
 <section class="sec" id="expo"><div class="w"><h2>亞太永續博覽會</h2><p class="meta"><b>平面＋動態</b><span>台北世貿一館　2026</span></p>
-<figure class="vf film"><button type="button" class="vd" data-v="video/expo-film.mp4" aria-label="播放影片：活動紀錄影片"><video src="video/expo-film-p.mp4" poster="video/expo-film.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動紀錄影片</span><span class="t">4:37</span></figcaption></figure><div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.4827"><img src="img/expo-19-900.webp" srcset="img/expo-19-900.webp 900w, img/expo-19-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-19-1800.webp" width="1800" height="1214" alt="木構展館全景" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8078-900.webp" srcset="img/expo-8078-900.webp 900w, img/expo-8078-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8078-1800.webp" width="1800" height="1200" alt="來賓在展區交流" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7852-900.webp" srcset="img/expo-7852-900.webp 900w, img/expo-7852-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7852-1800.webp" width="1800" height="1200" alt="展位前來賓與工作人員討論" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7821-900.webp" srcset="img/expo-7821-900.webp 900w, img/expo-7821-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7821-1800.webp" width="1800" height="1200" alt="講者手持麥克風解說" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8057-900.webp" srcset="img/expo-8057-900.webp 900w, img/expo-8057-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8057-1800.webp" width="1800" height="1200" alt="向來賓介紹材料樣品" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/expo-sensen.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-sensen-p.mp4" poster="video/expo-sensen.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:47</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-fan.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-fan-p.mp4" poster="video/expo-fan.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:44</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-ym.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-ym-p.mp4" poster="video/expo-ym.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:40</span></figcaption></figure></div>
+<figure class="vf film"><button type="button" class="vd" data-v="video/expo-film.mp4" aria-label="播放影片：活動紀錄影片"><video src="video/expo-film-p.mp4" poster="video/expo-film.webp" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>活動紀錄影片</span><span class="t">4:37</span></figcaption></figure><div class="gal"><div class="r"><button type="button" class="ph" style="--r:1.4658"><img src="img/expo-top-900.webp" srcset="img/expo-top-900.webp 900w, img/expo-top-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-top-1800.webp" width="1800" height="1228" alt="從高處俯瞰整個展位" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.4827"><img src="img/expo-19-900.webp" srcset="img/expo-19-900.webp 900w, img/expo-19-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-19-1800.webp" width="1800" height="1214" alt="木構展館全景" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8078-900.webp" srcset="img/expo-8078-900.webp 900w, img/expo-8078-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8078-1800.webp" width="1800" height="1200" alt="來賓在展區交流" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7852-900.webp" srcset="img/expo-7852-900.webp 900w, img/expo-7852-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7852-1800.webp" width="1800" height="1200" alt="展位前來賓與工作人員討論" loading=lazy decoding=async></button></div><div class="r"><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-7821-900.webp" srcset="img/expo-7821-900.webp 900w, img/expo-7821-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-7821-1800.webp" width="1800" height="1200" alt="講者手持麥克風解說" loading=lazy decoding=async></button><button type="button" class="ph" style="--r:1.5000"><img src="img/expo-8057-900.webp" srcset="img/expo-8057-900.webp 900w, img/expo-8057-1800.webp 1800w" sizes="(max-width:640px) 100vw, 50vw" data-full="img/expo-8057-1800.webp" width="1800" height="1200" alt="向來賓介紹材料樣品" loading=lazy decoding=async></button></div></div><div class="vs three"><figure class="vf"><button type="button" class="vd" data-v="video/expo-sensen.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-sensen-p.mp4" poster="video/expo-sensen.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:47</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-fan.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-fan-p.mp4" poster="video/expo-fan.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:44</span></figcaption></figure><figure class="vf"><button type="button" class="vd" data-v="video/expo-ym.mp4" aria-label="播放影片：現場訪談"><video src="video/expo-ym-p.mp4" poster="video/expo-ym.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1"></video><i class="pl" aria-hidden="true"></i></button><figcaption><span>現場訪談</span><span class="t">0:40</span></figcaption></figure></div>
 </div></section>
 
 <section class="sec tint" id="meal"><div class="w"><h2>分享餐會</h2><p class="meta"><b>平面＋動態</b><span>2026</span></p>
@@ -201,27 +205,30 @@ const sync=()=>pre.forEach(v=>vis.has(v)&&!vb.open&&!calm?v.play().catch(()=>{})
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));sync()},{threshold:.35});
 pre.forEach(v=>{v.muted=true;io.observe(v)});
 document.querySelectorAll('.vd').forEach(b=>b.onclick=()=>{mv.src=b.dataset.v;vb.showModal();sync();mv.play().catch(()=>{})});
+// 首頁影片：依畫面比例挑橫式或直式，能播才淡入，否則停在封面照
+const hv=document.querySelector('.hero video');if(!calm){hv.muted=true;hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});
+const pickH=()=>{const u=matchMedia('(max-aspect-ratio:4/5)').matches?'video/hero-m.mp4':'video/hero.mp4';if(hv.getAttribute('src')!==u){hv.src=u;hv.play().catch(()=>{})}};pickH();addEventListener('resize',pickH);
+new IntersectionObserver(e=>e[0].isIntersecting?hv.play().catch(()=>{}):hv.pause()).observe(hv)}
 const N=n=>n.toLocaleString('en-US'),$=i=>document.getElementById(i),seg=document.querySelector('.seg');
 const PL={a:{d:'攝影師 1 位，現場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付'],i:[['活動平面攝影',11400],['專業攝影器材',1400]]},
 b:{d:'平面＋單機動態，同場 3 小時',g:['照片篩選、基礎調光調色','高解析 JPG 雲端交付','30–40 秒直式短影片 3 支','含調色、配樂、簡易字卡'],i:[['活動平面攝影',11400],['活動動態拍攝',4000],['社群短影片 × 3',3600],['專業攝影器材 × 2',2800]]}};
-let was=0,raf=0;const plan=k=>{const p=PL[k],o=p.i.reduce((s,x)=>s+x[1],0),t=o*.9,f=was;
+const plan=k=>{const p=PL[k],o=p.i.reduce((s,x)=>s+x[1],0),t=o*.9;
 seg.style.setProperty('--f',k==='b'?1:0);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
-$('pd').textContent=p.d;$('pg').innerHTML=p.g.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('');$('pi').innerHTML=p.i.map((x,i)=>`<li style="--i:${i}"><span>${x[0]}</span><span>${N(x[1])}</span></li>`).join('');
-$('po').textContent=N(o);$('ps').textContent='−'+N(o-t);was=t;cancelAnimationFrame(raf);
-if(!f||calm){$('pt').textContent='NT$'+N(t);return}const s=performance.now(),go=n=>{const x=Math.min(1,Math.max(0,(n-s)/500)),e=1-(1-x)**3;$('pt').textContent='NT$'+N(Math.round(f+(t-f)*e));if(x<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+$('pd').textContent=p.d;$('pg').innerHTML=p.g.map(x=>`<li>${x}</li>`).join('');$('pi').innerHTML=p.i.map(x=>`<li><span>${x[0]}</span><span>${N(x[1])}</span></li>`).join('');
+$('po').textContent=N(o);$('ps').textContent='−'+N(o-t);$('pt').textContent='NT$'+N(t)};
 plan('a');
 // 切換鈕：按住時選取塊浮起變透明玻璃、可左右拖，放開彈回最近的一格
-let now='a',sx=0,dr=0;const pick=k=>{if(k!==now){now=k;plan(k)}else seg.style.setProperty('--f',k==='b'?1:0)};
+let now='a',sx=0,dr=0,dn=0;const pick=k=>{if(k!==now){now=k;plan(k)}else seg.style.setProperty('--f',k==='b'?1:0)};
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)pick(b.dataset.p)});
-seg.onpointerdown=e=>{if(e.button)return;seg.setPointerCapture(e.pointerId);sx=e.clientX;dr=0;seg.classList.add('hold')};
-seg.onpointermove=e=>{if(!seg.classList.contains('hold'))return;if(!dr&&Math.abs(e.clientX-sx)<5)return;dr=1;seg.classList.add('drag');const q=seg.getBoundingClientRect();seg.style.setProperty('--f',Math.min(1.03,Math.max(-.03,(e.clientX-q.left-q.width/4)/(q.width/2))))};
-const up=e=>{if(!seg.classList.contains('hold'))return;seg.classList.remove('drag');const q=seg.getBoundingClientRect();pick(e.type==='pointercancel'?now:e.clientX>q.left+q.width/2?'b':'a');setTimeout(()=>seg.classList.remove('hold'),dr?60:170)};
-seg.onpointerup=up;seg.onpointercancel=up;
+seg.onpointerdown=e=>{if(e.button)return;seg.setPointerCapture(e.pointerId);sx=e.clientX;dr=0;dn=1;seg.classList.add('hold')};
+seg.onpointermove=e=>{if(!dn)return;if(!dr&&Math.abs(e.clientX-sx)<5)return;dr=1;seg.classList.add('drag');const q=seg.getBoundingClientRect();seg.style.setProperty('--f',Math.min(1.03,Math.max(-.03,(e.clientX-q.left-q.width/4)/(q.width/2))))};
+const up=e=>{if(!dn)return;dn=0;seg.classList.remove('drag');const q=seg.getBoundingClientRect();pick(e.type==='pointercancel'?now:e.clientX>q.left+q.width/2?'b':'a');setTimeout(()=>{if(!dn)seg.classList.remove('hold')},dr?60:170)};
+seg.onpointerup=up;seg.onpointercancel=seg.onlostpointercapture=e=>{if(dn)up({type:'pointercancel'})};
 // 導覽列：看到哪一段，底塊就滑到哪
 const lk=document.querySelector('.lk'),ind=lk.querySelector('i'),ls=[...lk.querySelectorAll('a')],cta=document.querySelector('.cta');let on=null;
 const mk=a=>{on=a;[...ls,cta].forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));if(a&&a!==cta){ind.style.width=a.offsetWidth+'px';ind.style.translate=a.offsetLeft+'px 0';ind.style.opacity=1}else ind.style.opacity=0};
 const spy=()=>{let c=null;for(const x of [...ls,cta]){if(document.querySelector(x.getAttribute('href')).getBoundingClientRect().top<innerHeight*.42)c=x}if(c!==on)mk(c)};
-let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;spy()})},{passive:true});addEventListener('resize',()=>mk(on));document.fonts&&document.fonts.ready.then(()=>mk(on));spy();
+let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;spy()})},{passive:true});addEventListener('scrollend',spy);addEventListener('resize',()=>mk(on));document.fonts&&document.fonts.ready.then(()=>mk(on));spy();
 document.querySelectorAll('.btn,.cta').forEach(b=>b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-q.left+'px');b.style.setProperty('--my',e.clientY-q.top+'px')}));
 if(!calm){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.sec h2,.sec .meta,.gal .r>*,.vf,.pn').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('rv');ro.observe(x)}})}
 vb.addEventListener('close',()=>{if(vb.open)return;mv.pause();mv.removeAttribute('src');mv.load();sync()});
