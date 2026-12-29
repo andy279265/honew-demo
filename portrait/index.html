@@ -254,11 +254,11 @@ footer h2{margin-top:18px}
       <li><button type="button" aria-pressed="true" data-z="1,.5,.5"><b>背景</b><span>清除雜物，統一整組照片的色調</span></button></li>
     </ul>
   </div>
-  <div class="ba" style="--p:50%">
+  <div class="ba" style="--p:0%">
     <div class="ly"><img src="img/rt-before.webp" width="1200" height="1800" alt="精修前的人像" draggable="false"></div>
     <div class="ly af"><img src="img/rt-after.webp" width="1200" height="1800" alt="精修後的人像" draggable="false"></div>
     <i class="ln" aria-hidden="true"></i><em>精修前</em><em class="r">精修後</em>
-    <input type="range" min="0" max="100" value="50" aria-label="左右拖曳，比較精修前後">
+    <input type="range" min="0" max="100" value="0" aria-label="左右拖曳，比較精修前後">
   </div>
 </div></section>
 
@@ -326,17 +326,23 @@ const ba=document.querySelector('.ba'),im=ba.querySelectorAll('img'),rg=ba.query
 let raf=0,down=false;
 const set=v=>{v=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',v+'%');rg.value=v},stop=()=>{cancelAnimationFrame(raf);raf=0};
 const at=e=>{const r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
-const sweep=()=>{stop();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return set(50);const t0=performance.now();
- (function f(n){const k=Math.min(1,Math.max(0,(n-t0)/2400));set(50+42*Math.sin(k*2*Math.PI)*(1-k*.35));if(k<1)raf=requestAnimationFrame(f)})(t0)};
-ba.addEventListener('pointerdown',e=>{if(e.button)return;stop();down=true;ba.setPointerCapture(e.pointerId);at(e)});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+let auto=true,seen=false;
+// 自動播放：停在整張精修後 → 滑到精修前 → 再滑回來；中途不停在臉上，碰到就交給使用者
+const T=[2400,1500,1300,1500],sum=6700;
+const sweep=()=>{stop();if(still)return set(0);const t0=performance.now();
+ (function f(n){let t=Math.max(0,n-t0)%sum,v;
+  if(t<T[0])v=0;else if((t-=T[0])<T[1])v=100*ease(t/T[1]);else if((t-=T[1])<T[2])v=100;else v=100*(1-ease((t-T[2])/T[3]));
+  set(v);raf=requestAnimationFrame(f)})(t0)};
+ba.addEventListener('pointerdown',e=>{if(e.button)return;stop();auto=false;down=true;ba.setPointerCapture(e.pointerId);at(e)});
 ba.addEventListener('pointermove',e=>{if(down)at(e)});
 for(const n of ['pointerup','pointercancel'])ba.addEventListener(n,()=>{down=false});
-rg.addEventListener('input',()=>{stop();set(+rg.value)});
+rg.addEventListener('input',()=>{stop();auto=false;set(+rg.value)});
 bt.forEach(b=>b.addEventListener('click',()=>{
  const [z,x,y]=b.dataset.z.split(',').map(Number),c=v=>Math.max(1-z,Math.min(0,.5-v*z))*100;
  bt.forEach(o=>o.setAttribute('aria-pressed',o===b));
- im.forEach(i=>i.style.transform=`translate(${c(x)}%,${c(y)}%) scale(${z})`);sweep()}));
-const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();sweep()}},{threshold:.5});io.observe(ba);
+ im.forEach(i=>i.style.transform=`translate(${c(x)}%,${c(y)}%) scale(${z})`);auto=true;sweep()}));
+const io=new IntersectionObserver(([e])=>{if(!auto)return;e.isIntersecting?raf||sweep():stop()},{threshold:.35});io.observe(ba);
 })();
 </script>
 </body>
