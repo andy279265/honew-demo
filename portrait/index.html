@@ -33,7 +33,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
 .ht>div{margin-top:clamp(28px,4vw,56px)}
 h1{font-size:clamp(38px,5vw,68px)}
 .lead{margin-top:22px;font-size:20px;font-weight:200;letter-spacing:.08em}
-.lead i{font-style:normal;font-weight:200;color:#12b523;margin:0 .6em}
+.lead i{display:inline-block;width:2.5px;height:1.05em;margin:0 .85em;vertical-align:-.14em;background:var(--neon);transform:skewX(-18deg);font-size:inherit;color:transparent;overflow:hidden}
 .sub{margin-top:6px;color:var(--mute);font-size:16px}
 figure{margin:0}
 
@@ -51,7 +51,7 @@ figure{margin:0}
 .opt h3{font-size:19px;font-weight:300;letter-spacing:.04em}
 .opt p{color:var(--mute)}
 .opt b{font-weight:200;font-size:clamp(40px,4.6vw,60px);line-height:1.1;letter-spacing:-.02em}
-.pr{text-align:right}.pr span{display:block;color:var(--mute)}
+.pr{text-align:right}.pr span{display:block;color:var(--mute)}.pr .off{color:#9a7000;font-size:15px;font-weight:600;letter-spacing:.05em}
 .opt b small{font-size:16px;font-weight:300;letter-spacing:0;margin-left:6px}
 
 .sec{padding-block:clamp(52px,7vw,100px)}
@@ -65,6 +65,23 @@ figure{margin:0}
 dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;margin-top:32px}
 dt{color:var(--mute)}
 dd{font-size:21px;line-height:1.5}
+
+.rt{display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(32px,6vw,96px);align-items:center}
+.rl ul{margin:28px 0 0;padding:0;list-style:none}.rl li{border-top:1px solid var(--line)}.rl li:last-child{border-bottom:1px solid var(--line)}
+.rl button{display:block;position:relative;width:100%;padding:20px 28px 20px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rl b{display:block;font-size:19px;font-weight:300;letter-spacing:.04em}.rl button span{color:var(--mute)}
+.rl button::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--neon);transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rl button[aria-pressed=true]::after{transform:none}.rl button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ba{position:relative;aspect-ratio:2/3;border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:var(--ice)}
+.ly{position:absolute;inset:0;overflow:hidden}.ly img{display:block;width:100%;height:100%;transform-origin:0 0;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.af{clip-path:inset(0 0 0 var(--p))}
+.ln{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.25)}
+.ln::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(255,255,255,.94)}
+.ln::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--neon)}
+.ba em{position:absolute;bottom:16px;left:18px;font-style:normal;font-size:14px;letter-spacing:.08em;color:#fff;padding:3px 11px;border-radius:14px;background:rgba(44,48,46,.55);pointer-events:none}.ba em.r{left:auto;right:18px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.ba:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:820px){.rt{grid-template-columns:1fr;gap:26px}.rl{display:contents}.ba{order:1;width:min(100%,calc(58svh*2/3));margin-inline:auto}.rl ul{order:2;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.rl li:nth-child(3){border-bottom:1px solid var(--line)}.rl button{height:100%;padding:14px 18px 14px 0}.rl button::after{top:25px}.rl button span{font-size:15px;line-height:1.6;display:block}}
+@media(prefers-reduced-motion:reduce){.ly img,.rl button::after{transition:none}}
 
 footer{background:var(--ice)}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
@@ -162,8 +179,8 @@ footer h2{margin-top:18px}
         <div><h3>優點</h3><p>燈光與背景依用途調整，不受天氣與場地限制。同一場可更換背景與光線，一次拍齊證件照、商務照與藝術照。</p></div>
         <div><h3>適合</h3><p>識別證、名片、官網與媒體刊登，或一次需要多種風格</p></div>
       </section>
-      <div class="opt"><div><h3>精修 6 張</h3><p>拍攝最多 2 hr</p></div><div class="pr"><span>BNI 會員價</span><b>11,160<small>元</small></b><span>原價 12,400 元</span></div></div>
-      <div class="opt"><div><h3>精修 10 張</h3><p>拍攝最多 3 hr</p></div><div class="pr"><span>BNI 會員價</span><b>16,200<small>元</small></b><span>原價 18,000 元</span></div></div>
+      <div class="opt"><div><h3>精修 6 張</h3><p>拍攝最多 2 hr</p></div><div class="pr"><span class="off">BNI 10% OFF</span><b>11,160<small>元</small></b><span>原價 12,400 元</span></div></div>
+      <div class="opt"><div><h3>精修 10 張</h3><p>拍攝最多 3 hr</p></div><div class="pr"><span class="off">BNI 10% OFF</span><b>16,200<small>元</small></b><span>原價 18,000 元</span></div></div>
     </div>
   </article>
 
@@ -194,8 +211,8 @@ footer h2{margin-top:18px}
         <div><h3>優點</h3><p>在熟悉的環境裡，神情與姿態更自然。住家、工作場域與日常物件一併入鏡，拍出屬於自己的畫面。</p></div>
         <div><h3>適合</h3><p>家庭合照、藝術家肖像與工作情境，或希望空間一併入鏡</p></div>
       </section>
-      <div class="opt"><div><h3>精修 6 張</h3><p>拍攝最多 2 hr</p></div><div class="pr"><span>BNI 會員價</span><b>7,560<small>元</small></b><span>原價 8,400 元</span></div></div>
-      <div class="opt"><div><h3>精修 10 張</h3><p>拍攝最多 3 hr</p></div><div class="pr"><span>BNI 會員價</span><b>12,600<small>元</small></b><span>原價 14,000 元</span></div></div>
+      <div class="opt"><div><h3>精修 6 張</h3><p>拍攝最多 2 hr</p></div><div class="pr"><span class="off">BNI 10% OFF</span><b>7,560<small>元</small></b><span>原價 8,400 元</span></div></div>
+      <div class="opt"><div><h3>精修 10 張</h3><p>拍攝最多 3 hr</p></div><div class="pr"><span class="off">BNI 10% OFF</span><b>12,600<small>元</small></b><span>原價 14,000 元</span></div></div>
     </div>
   </article>
 </section>
@@ -205,6 +222,7 @@ footer h2{margin-top:18px}
 <button type="button" style="aspect-ratio:867/1300"><img src="img/bmw-suit.webp" width="867" height="1300" draggable="false" alt="穿西裝的男士坐在駕駛座"></button>
 <button type="button" style="aspect-ratio:867/1300"><img src="img/sea-1.webp" width="867" height="1300" draggable="false" alt="海邊坐在椅子上的男子"></button>
 <button type="button" style="aspect-ratio:867/1300"><img src="img/chef-1.webp" width="867" height="1300" draggable="false" alt="微笑的女主廚"></button>
+
 <button type="button" style="aspect-ratio:961/1300"><img src="img/id.webp" width="961" height="1300" draggable="false" alt="白襯衫的男士證件照"></button>
 <button type="button" style="aspect-ratio:867/1300"><img src="img/sea-3.webp" width="867" height="1300" draggable="false" alt="海邊的黑西裝人像"></button>
 <button type="button" style="aspect-ratio:894/1300"><img src="img/fa-5.webp" width="894" height="1300" draggable="false" alt="正面站立的時裝全身照"></button>
@@ -225,6 +243,24 @@ footer h2{margin-top:18px}
 </div></div>
 </section>
 <dialog class="box" aria-label="放大檢視"><img alt=""><button type="button" class="pv" aria-label="上一張"></button><button type="button" class="nx" aria-label="下一張"></button><button type="button" class="cl" aria-label="關閉"></button></dialog>
+
+<section class="sec notes"><div class="w rt">
+  <div class="rl">
+    <h2>精修內容</h2>
+    <ul>
+      <li><button type="button" aria-pressed="false" data-z="2.3,.49,.27"><b>膚質</b><span>去除暫時瑕疵、均勻膚色，保留皮膚紋理</span></button></li>
+      <li><button type="button" aria-pressed="false" data-z="1.75,.46,.33"><b>光線</b><span>調整臉部明暗，讓五官更立體</span></button></li>
+      <li><button type="button" aria-pressed="false" data-z="1.9,.44,.47"><b>衣服</b><span>還原布料顏色，加強紋理層次</span></button></li>
+      <li><button type="button" aria-pressed="true" data-z="1,.5,.5"><b>背景</b><span>清除雜物，統一整組照片的色調</span></button></li>
+    </ul>
+  </div>
+  <div class="ba" style="--p:50%">
+    <div class="ly"><img src="img/rt-before.webp" width="1200" height="1800" alt="精修前的人像" draggable="false"></div>
+    <div class="ly af"><img src="img/rt-after.webp" width="1200" height="1800" alt="精修後的人像" draggable="false"></div>
+    <i class="ln" aria-hidden="true"></i><em>精修前</em><em class="r">精修後</em>
+    <input type="range" min="0" max="100" value="50" aria-label="左右拖曳，比較精修前後">
+  </div>
+</div></section>
 
 <section class="sec"><div class="w">
   <h2>交件流程</h2>
@@ -282,6 +318,25 @@ box.querySelector('.pv').onclick=()=>show(cur-1);box.querySelector('.nx').onclic
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
 box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 let tx=0;box.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)show(cur+(d<0?1:-1))});
+})();
+</script>
+<script>
+(()=>{
+const ba=document.querySelector('.ba'),im=ba.querySelectorAll('img'),rg=ba.querySelector('input'),bt=[...document.querySelectorAll('.rl button')];
+let raf=0,down=false;
+const set=v=>{v=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',v+'%');rg.value=v},stop=()=>{cancelAnimationFrame(raf);raf=0};
+const at=e=>{const r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+const sweep=()=>{stop();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return set(50);const t0=performance.now();
+ (function f(n){const k=Math.min(1,Math.max(0,(n-t0)/2400));set(50+42*Math.sin(k*2*Math.PI)*(1-k*.35));if(k<1)raf=requestAnimationFrame(f)})(t0)};
+ba.addEventListener('pointerdown',e=>{if(e.button)return;stop();down=true;ba.setPointerCapture(e.pointerId);at(e)});
+ba.addEventListener('pointermove',e=>{if(down)at(e)});
+for(const n of ['pointerup','pointercancel'])ba.addEventListener(n,()=>{down=false});
+rg.addEventListener('input',()=>{stop();set(+rg.value)});
+bt.forEach(b=>b.addEventListener('click',()=>{
+ const [z,x,y]=b.dataset.z.split(',').map(Number),c=v=>Math.max(1-z,Math.min(0,.5-v*z))*100;
+ bt.forEach(o=>o.setAttribute('aria-pressed',o===b));
+ im.forEach(i=>i.style.transform=`translate(${c(x)}%,${c(y)}%) scale(${z})`);sweep()}));
+const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();sweep()}},{threshold:.5});io.observe(ba);
 })();
 </script>
 </body>
